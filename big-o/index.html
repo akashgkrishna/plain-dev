@@ -5,16 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Big O Notation Explained Simply - Time and Space Complexity for Beginners (Interactive)</title>
     <meta name="description"
-          content="Learn Big O notation in plain English. Interactive demos, three tiny starter programs, a binary search stepper and a quiz. No maths needed.">
+          content="Learn Big O notation in plain English. Interactive demos, three tiny starter programs, a binary search stepper and a quiz. No math needed.">
     <link rel="canonical" href="https://akashgkrishna.github.io/plain-dev/big-o/">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Big O Notation Explained Simply (Interactive)">
     <meta property="og:description"
-          content="Learn Big O in plain English with a live slider, a binary search stepper and a quiz. No maths needed.">
+          content="Learn Big O in plain English with a live slider, a binary search stepper and a quiz. No math needed.">
     <meta property="og:url" content="https://akashgkrishna.github.io/plain-dev/big-o/">
-    <meta property="og:image" content="https://akashgkrishna.github.io/plain-dev/big-o/cover.png">
+    <meta property="og:image" content="https://akashgkrishna.github.io/plain-dev/shared/assets/brand/cover.png">
     <meta name="twitter:card" content="summary_large_image">
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap"
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
           rel="stylesheet">
     <script type="application/ld+json">{
         "@context": "https://schema.org",
@@ -54,7 +56,7 @@
             },
             {
                 "@type": "Question",
-                "name": "Do I need maths to understand Big O?",
+                "name": "Do I need math to understand Big O?",
                 "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "No. You only need to count loops and understand whether work grows slowly, steadily or explosively as the input gets bigger."
@@ -62,78 +64,39 @@
             }
         ]
     }</script>
-    <style>
-        :root{--bg:#FBFAFF;--fg:#17153B;--mut:#5B5878;--card:#fff;--bd:#E4E1F5;--hero:#17153B;--code:#F1EFFC;--c1:#16A34A;--c2:#0891B2;--c3:#4F46E5;--c4:#EA580C;--c5:#E11D48;--amber:#FDE68A;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-        @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F0E24;--fg:#EEEDFB;--mut:#A9A6C9;--card:#1A1838;--bd:#2D2A58;--hero:#1A1838;--code:#141232;--c1:#4ADE80;--c2:#22D3EE;--c3:#818CF8;--c4:#FB923C;--c5:#FB7185;--amber:#92400E}}
-        :root[data-theme="dark"]{--bg:#0F0E24;--fg:#EEEDFB;--mut:#A9A6C9;--card:#1A1838;--bd:#2D2A58;--hero:#1A1838;--code:#141232;--c1:#4ADE80;--c2:#22D3EE;--c3:#818CF8;--c4:#FB923C;--c5:#FB7185;--amber:#92400E}
-        html{scroll-padding-top:env(safe-area-inset-top,0px)}
-        *{box-sizing:border-box}
-        body{margin:0;background:var(--bg);color:var(--fg);font:400 18px/1.65 Figtree,system-ui,sans-serif}
-        h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif;line-height:1.1;margin:0}
-        .hero{background:var(--hero);color:#fff;padding:44px 20px 44px}
-        .wrap{max-width:720px;margin:0 auto;padding:0 20px}
-        .hero .wrap{padding:0}
-        .brand{display:inline-flex;align-items:center;gap:14px;text-decoration:none;margin-bottom:24px}
-        .brand-mark{width:clamp(56px,8vw,66px);height:auto;flex-shrink:0}
-        .brand-text{display:flex;flex-direction:column}
-        .brand-name{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif;font-size:clamp(30px,5vw,38px);font-weight:800;letter-spacing:-.025em;line-height:1;color:#fff}
-        .brand-name .dev{color:#38BDF8}
-        .brand-by{font-family:Figtree,system-ui,sans-serif;font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#B8B4E3;margin-top:5px;padding-left:1px}
-        h1{font-size:clamp(34px,7vw,56px);font-weight:800;margin-bottom:14px}
-        .hero p{color:#CFCBF5;margin:0 0 26px;max-width:34em}
-        .demo{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px}
-        .demo label{display:flex;justify-content:space-between;font-weight:600;color:#fff}
-        input[type=range]{width:100%;accent-color:#FBBF24;margin:10px 0 14px;min-height:28px}
-        .row{display:grid;grid-template-columns:88px 1fr 64px;gap:10px;align-items:center;margin:7px 0;font-size:15px}
-        .row b{font-family:'Bricolage Grotesque',sans-serif;font-weight:600}
-        .bar{height:16px;border-radius:8px;min-width:4px;transition:width .25s}
-        .row i{font-style:normal;text-align:right;color:#CFCBF5}
-        .note{font-size:15px;color:#CFCBF5;margin:12px 0 0}
-        section{padding:46px 0 8px}
-        h2{font-size:clamp(26px,5vw,36px);font-weight:800;margin-bottom:12px}
-        h3{font-size:20px;font-weight:600;margin:0 0 6px}
-        p{margin:0 0 14px}
-        .muted{color:var(--mut)}
-        .grid{display:grid;gap:14px;margin:18px 0}
-        .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 18px}
-        .card.a{border-left:6px solid var(--c1)}.card.b{border-left:6px solid var(--c3)}.card.c{border-left:6px solid var(--c5)}
-        pre{background:var(--code);border-radius:10px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 10px}
-        code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--code);padding:1px 6px;border-radius:5px}
-        .tag{display:inline-block;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;border-radius:8px;padding:0 9px;color:#fff;margin-right:6px}
-        .t1{background:var(--c1)}.t2{background:var(--c2)}.t3{background:var(--c3)}.t4{background:var(--c4)}.t5{background:var(--c5)}
-        .arr{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
-        .box{width:48px;height:48px;border-radius:10px;border:2px solid var(--c3);display:grid;place-items:center;font-weight:600;background:var(--card)}
-        .box.out{opacity:.35;border-color:var(--bd)}.box.mid{background:var(--amber);border-color:var(--c4)}.box.hit{background:var(--c1);color:#fff;border-color:var(--c1)}
-        button,select{font:inherit;border-radius:10px;border:2px solid var(--fg);background:var(--card);color:var(--fg);padding:8px 14px;cursor:pointer;min-height:44px}
-        button.go{background:var(--c3);border-color:var(--c3);color:#fff;font-weight:600}
-        button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c4);outline-offset:2px}
-        .opts{display:flex;gap:8px;flex-wrap:wrap}
-        .ok{background:var(--c1)!important;border-color:var(--c1)!important;color:#fff}.no{background:var(--c5)!important;border-color:var(--c5)!important;color:#fff}
-        .fb{margin:8px 0 0;min-height:1.6em;font-size:16px}
-        details{border-bottom:1px solid var(--bd);padding:12px 0}
-        summary{font-weight:600;cursor:pointer}
-        footer{padding:36px 0 56px;color:var(--mut);font-size:15px}
-        .doclink{margin:16px 0 0;font-size:16px}
-        .hero .doclink{color:#CFCBF5}
-        a.dl{color:var(--c3);font-weight:600}
-        .hero a.dl{color:#FBBF24}
-        @media(prefers-reduced-motion:reduce){.bar{transition:none}}
-    </style>
 
-    <link rel="icon" type="image/png" href="../icon2.png">
+    <link rel="icon" type="image/png" href="../shared/assets/brand/icon2.png">
+    <link rel="stylesheet" href="../shared/styles/tokens.css">
+    <link rel="stylesheet" href="../shared/styles/base.css">
+    <link rel="stylesheet" href="../shared/styles/components.css">
+    <link rel="stylesheet" href="../shared/navigation/site-navigation.css">
+    <link rel="stylesheet" href="../shared/footer/site-footer.css">
+    <link rel="stylesheet" href="../shared/instrument/instrument.css">
+    <link rel="stylesheet" href="complexity-slider/complexity-slider.css">
+    <link rel="stylesheet" href="binary-search/binary-search.css">
+    <link rel="stylesheet" href="quiz/quiz.css">
+    <link rel="stylesheet" href="big-o.css">
+
+    <script type="importmap">{
+        "imports": {
+            "three": "../shared/vendor/three/three.module.min.js",
+            "three/addons/": "../shared/vendor/three/addons/"
+        }
+    }</script>
 
     <!-- Cloudflare Web Analytics -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
             data-cf-beacon='{"token": "21de2e9f997b4b2199d23417c018332b"}'></script>
     <!-- End Cloudflare Web Analytics -->
-
-
 </head>
-<body>
-<header class="hero">
-    <div class="wrap">
-        <a class="brand" href="../" aria-label="Plain Dev by Aethreya home">
-            <svg class="brand-mark" viewBox="4 2 98 78" fill="none" xmlns="http://www.w3.org/2000/svg"
+<body data-nav-section="guides">
+<canvas id="node-mesh-bg" aria-hidden="true"></canvas>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="site-header" data-site-header>
+    <div class="site-header__inner">
+        <a class="site-brand" href="../" aria-label="Plain Dev by Aethreya home">
+            <svg class="site-brand__mark" viewBox="4 2 98 78" fill="none" xmlns="http://www.w3.org/2000/svg"
                  aria-hidden="true">
                 <path d="M34 22L12 46L34 70" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"
                       stroke-linejoin="round"/>
@@ -145,324 +108,222 @@
                 <path d="M86 18L92 12" stroke="#4ADE80" stroke-width="4.5" stroke-linecap="round"/>
                 <path d="M90 26H98" stroke="#4ADE80" stroke-width="4.5" stroke-linecap="round"/>
             </svg>
-            <div class="brand-text">
-                <span class="brand-name">plain-<span class="dev">dev</span></span>
-                <span class="brand-by">by Aethreya</span>
-            </div>
+            <span class="site-brand__text">
+                <span class="site-brand__name">plain-dev</span>
+                <span class="site-brand__byline">By Aethreya</span>
+            </span>
         </a>
-        <h1>Will your code survive 10× more data?</h1>
-        <p>Big O notation answers that before your program slows down or crashes. Drag the slider and watch the work
-            grow. No maths needed.</p>
-        <div class="demo">
-            <label for="n"><span>Number of items (n)</span><span id="nv">10</span></label>
-            <input id="n" type="range" min="1" max="20" value="10">
-            <div id="bars" aria-live="polite"></div>
-            <p class="note">Slide to 20 and look at the red bar. That is what O(n²) feels like.</p>
-        </div>
-        <p class="doclink">Prefer reading? <a class="dl" href="#">Read the full guide with images and interview
-            practice</a>.</p>
+        <button class="site-nav-toggle" type="button" data-nav-toggle aria-expanded="false"
+                aria-controls="primary-navigation" aria-label="Open navigation menu">
+            <span class="site-nav-toggle__bars" aria-hidden="true"></span>
+            <span>Menu</span>
+        </button>
+        <nav class="primary-nav" id="primary-navigation" aria-label="Primary">
+            <ul class="primary-nav__list">
+                <li class="primary-nav__item"><a class="primary-nav__link" href="../#guides" data-section-link="guides">Guides</a></li>
+                <li class="primary-nav__item"><a class="primary-nav__link" href="../#interactive-demos" data-section-link="interactive-demos">Interactive Demos</a></li>
+                <li class="primary-nav__item"><a class="primary-nav__link" href="../#practice" data-section-link="practice">Practice</a></li>
+                <li class="primary-nav__item"><a class="primary-nav__link" href="../#about" data-section-link="about">About</a></li>
+                <li class="primary-nav__item primary-nav__mobile-cta">
+                    <a class="button button--primary" href="../#guides"><span class="button__arrow" aria-hidden="true">←</span> All guides</a>
+                </li>
+            </ul>
+        </nav>
+        <a class="button button--outline site-header__cta" href="../#guides"><span class="button__arrow" aria-hidden="true">←</span> All guides</a>
     </div>
 </header>
 
-<main class="wrap">
-    <section>
-        <h2>Three tiny programs to start with</h2>
+<header class="guide-hero">
+    <div class="container--guide guide-hero__grid">
+        <div class="guide-hero__intro">
+            <div class="guide-hero__eyebrow">
+                <span class="index-bracket" aria-hidden="true">GUIDE 01</span>
+                <span class="mono-label">Interactive Big O guide</span>
+            </div>
+            <h1>Will your code survive 10× more data?</h1>
+            <p>Big O notation answers that before your program slows down or crashes. Drag the slider and watch the work
+                grow. No math needed.</p>
+            <p class="doclink">Prefer reading? <a class="dl text-link" href="#">Read the full illustrated guide</a>.</p>
+        </div>
+        <div class="guide-hero__demo">
+            <div class="hardware-panel complexity-panel" id="complexity-slider">
+                <div class="panel-topline">
+                    <span>Complexity slider</span>
+                    <span>Live demo // 01</span>
+                </div>
+                <label class="complexity-panel__readout" for="input-size">
+                    <span>Number of items (n)</span>
+                    <output id="input-size-value">10</output>
+                </label>
+                <input class="complexity-range" id="input-size" type="range" min="1" max="20" value="10">
+                <div class="complexity-bars" id="complexity-bars" aria-live="polite"></div>
+                <p class="complexity-note">Slide to 20 and look at the red bar. That is what O(n²) feels like.</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container--guide guide-main" id="main-content">
+    <section class="guide-section" id="tiny-programs">
+        <div class="section-heading-block">
+            <div class="section-heading-block__eyebrow"><span>01 // Tiny programs</span></div>
+            <h2 class="section-heading-block__title">Three tiny programs to start with</h2>
+        </div>
         <p>Before any theory, here are the three most common shapes. Each one does something simple with a list of 5
             items.</p>
-        <div class="grid">
-            <div class="card a"><h3><span class="tag t1">O(1)</span>Grab the first item</h3>
-                <pre>int first = list[0];</pre>
-                <p class="muted">1 step, no matter how long the list is.</p></div>
-            <div class="card b"><h3><span class="tag t3">O(n)</span>Print every item</h3>
-                <pre>for (int x : list) {
+        <div class="program-grid">
+            <article class="program-card program-card--constant hardware-panel">
+                <h3><span class="complexity-tag complexity-tag--green">O(1)</span>Grab the first item</h3>
+                <pre class="code-block"><code>int first = list[0];</code></pre>
+                <p class="program-card__note">1 step, no matter how long the list is.</p>
+            </article>
+            <article class="program-card program-card--linear hardware-panel">
+                <h3><span class="complexity-tag complexity-tag--blue">O(n)</span>Print every item</h3>
+                <pre class="code-block"><code>for (int x : list) {
     print(x);
-}</pre>
-                <p class="muted">5 items means 5 steps. 1,000 items means 1,000 steps.</p></div>
-            <div class="card c"><h3><span class="tag t5">O(n²)</span>Print every pair</h3>
-                <pre>for (int a : list) {
+}</code></pre>
+                <p class="program-card__note">5 items means 5 steps. 1,000 items means 1,000 steps.</p>
+            </article>
+            <article class="program-card program-card--quadratic hardware-panel">
+                <h3><span class="complexity-tag complexity-tag--rose">O(n²)</span>Print every pair</h3>
+                <pre class="code-block"><code>for (int a : list) {
     for (int b : list) {
         print(a, b);
     }
-}</pre>
-                <p class="muted">5 items means 5 × 5 = 25 steps. 1,000 items means 1,000,000 steps.</p></div>
+}</code></pre>
+                <p class="program-card__note">5 items means 5 × 5 = 25 steps. 1,000 items means 1,000,000 steps.</p>
+            </article>
         </div>
         <p>That is the whole idea. Big O just names how the number of steps grows as the list grows.</p>
-        <p class="doclink">Want the full walkthrough with diagrams? <a class="dl" href="#">Read the guide</a>.</p>
+        <p class="doclink">Want the full walkthrough with diagrams? <a class="dl text-link" href="#">Read the guide</a>.</p>
     </section>
 
-    <section>
-        <h2>What is Big O notation in simple terms?</h2>
+    <section class="guide-section" id="big-o-basics">
+        <div class="section-heading-block">
+            <div class="section-heading-block__eyebrow"><span>02 // The idea</span></div>
+            <h2 class="section-heading-block__title">What is Big O notation in simple terms?</h2>
+        </div>
         <p>It describes how the work (time) or memory (space) your code needs grows as the input grows. We use <b>n</b>
             for the number of items, and ignore small details like constants.</p>
-        <p><span class="tag t1">O(1)</span>Look at one bill. Same work for any pile.</p>
-        <p><span class="tag t2">O(log n)</span>Search a sorted ledger by halving it each time. A million entries takes
-            about 20 steps.</p>
-        <p><span class="tag t3">O(n)</span>Check every bill once.</p>
-        <p><span class="tag t4">O(n log n)</span>Sorting the bills.</p>
-        <p><span class="tag t5">O(n²)</span>Compare every bill with every other bill.</p>
+        <div class="cheat-list">
+            <p class="cheat-row"><span class="complexity-tag complexity-tag--green">O(1)</span><span>Look at one bill. Same work for any pile.</span></p>
+            <p class="cheat-row"><span class="complexity-tag complexity-tag--cyan">O(log n)</span><span>Search a sorted ledger by halving it each time. A million entries takes about 20 steps.</span></p>
+            <p class="cheat-row"><span class="complexity-tag complexity-tag--blue">O(n)</span><span>Check every bill once.</span></p>
+            <p class="cheat-row"><span class="complexity-tag complexity-tag--amber">O(n log n)</span><span>Sorting the bills.</span></p>
+            <p class="cheat-row"><span class="complexity-tag complexity-tag--rose">O(n²)</span><span>Compare every bill with every other bill.</span></p>
+        </div>
     </section>
 
-    <section>
-        <h2>See O(log n) in action: binary search</h2>
+    <section class="guide-section" id="binary-search">
+        <div class="section-heading-block">
+            <div class="section-heading-block__eyebrow"><span>03 // Stepper</span></div>
+            <h2 class="section-heading-block__title">See O(log n) in action: binary search</h2>
+        </div>
         <p>The list is sorted. Pick a number and press Next step. Each check throws away half of what is left.</p>
-        <p><label for="tg">Find: </label><select id="tg"></select>
-            <button class="go" id="nx">Next step</button>
-            <button id="rs">Reset</button>
-        </p>
-        <div class="arr" id="arr" aria-live="polite"></div>
-        <p id="msg" class="muted"></p>
+        <div class="binary-search-layout">
+            <div class="instrument-stage binary-search-stage" data-instrument="guide"></div>
+            <div class="hardware-panel binary-search-controls">
+                <div class="panel-topline">
+                    <span>Search controls</span>
+                    <span>Active module // 01</span>
+                </div>
+                <div class="binary-search-controls__field">
+                    <label for="search-target">Find:</label>
+                    <select class="hardware-select" id="search-target"></select>
+                </div>
+                <button class="hardware-button" type="button" id="reset-search">Reset</button>
+                <p class="binary-search-message" id="search-message" aria-live="polite"></p>
+            </div>
+        </div>
     </section>
 
-    <section>
-        <h2>How do I find the complexity of code?</h2>
+    <section class="guide-section" id="counting-loops">
+        <div class="section-heading-block">
+            <div class="section-heading-block__eyebrow"><span>04 // Method</span></div>
+            <h2 class="section-heading-block__title">How do I find the complexity of code?</h2>
+        </div>
         <p><b>1. Count the loops over the input.</b> One loop is O(n). A loop inside a loop is O(n²). Halving each step
             is O(log n).</p>
-        <p><b>2. Loops in a row add, loops inside loops multiply.</b> Two separate loops are O(n) + O(n), still O(n).
-        </p>
+        <p><b>2. Loops in a row add, loops inside loops multiply.</b> Two separate loops are O(n) + O(n), still O(n).</p>
         <p><b>3. Drop the small stuff.</b> O(3n) is O(n), and O(n² + n) is O(n²).</p>
     </section>
 
-    <section>
-        <h2>What is space complexity?</h2>
+    <section class="guide-section" id="space-complexity">
+        <div class="section-heading-block">
+            <div class="section-heading-block__eyebrow"><span>05 // Memory</span></div>
+            <h2 class="section-heading-block__title">What is space complexity?</h2>
+        </div>
         <p>Same idea, but for extra memory. A few variables are O(1). A new list as long as the input is O(n).</p>
         <p>You can often spend memory to save time. To find a duplicate, comparing every pair is O(n²) time. Remembering
             what you have seen in a set is O(n) time with O(n) extra memory.</p>
-        <pre>Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+        <pre class="code-block"><code>Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
 for (int x : list) {
     if (seen.contains(x)) return true;
     seen.add(x);
 }
-return false;</pre>
+return false;</code></pre>
     </section>
 
-    <section>
-        <h2>Test yourself</h2>
-        <div id="quiz" class="grid"></div>
-        <p class="doclink">Want more practice questions with model answers? <a class="dl" href="#">Open the full
+    <section class="guide-section" id="practice-quiz">
+        <div class="quiz-section__header">
+            <div class="section-heading-block">
+                <div class="section-heading-block__eyebrow"><span>06 // Check yourself</span></div>
+                <h2 class="section-heading-block__title">Test yourself</h2>
+            </div>
+            <div class="quiz-progress" data-quiz-progress>
+                <span class="quiz-progress__badge" data-quiz-score aria-live="polite">0 / 4 SOLVED</span>
+                <div class="quiz-progress__track"><div class="quiz-progress__fill" data-quiz-progress-fill></div></div>
+            </div>
+        </div>
+        <p>Pick the complexity for each tiny snippet. Feedback appears under every question.</p>
+        <div id="quiz" class="quiz-grid"></div>
+        <p class="doclink">Want more practice questions with model answers? <a class="dl text-link" href="#">Open the full
             guide</a>.</p>
     </section>
 
-    <section>
-        <h2>Frequently asked questions</h2>
-        <details>
-            <summary>What is the difference between time and space complexity?</summary>
-            <p>Time complexity is how the number of steps grows with the input. Space complexity is how much extra
-                memory is needed as the input grows.</p></details>
-        <details>
-            <summary>Is O(n²) always bad?</summary>
-            <p>No. For small inputs it is fine. It becomes a problem when the input is large, because the work grows
-                very quickly.</p></details>
-        <details>
-            <summary>Do I need maths to understand Big O?</summary>
-            <p>No. Count the loops and ask whether the work grows slowly, steadily or explosively.</p></details>
-        <details>
-            <summary>Why do interviewers ask about it?</summary>
-            <p>They want to know you can spot slow code and suggest a faster approach, for example by using a hash set
-                instead of a nested loop.</p></details>
+    <section class="guide-section" id="faq">
+        <div class="section-heading-block">
+            <div class="section-heading-block__eyebrow"><span>07 // FAQ</span></div>
+            <h2 class="section-heading-block__title">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+            <details class="faq-item">
+                <summary>What is the difference between time and space complexity?</summary>
+                <p>Time complexity is how the number of steps grows with the input. Space complexity is how much extra
+                    memory is needed as the input grows.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Is O(n²) always bad?</summary>
+                <p>No. For small inputs it is fine. It becomes a problem when the input is large, because the work grows
+                    very quickly.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Do I need math to understand Big O?</summary>
+                <p>No. Count the loops and ask whether the work grows slowly, steadily or explosively.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Why do interviewers ask about it?</summary>
+                <p>They want to know you can spot slow code and suggest a faster approach, for example by using a hash set
+                    instead of a nested loop.</p>
+            </details>
+        </div>
     </section>
-    <footer><p><a class="dl" href="#">Read the full written guide</a> for images, interview phrases and extra practice.
-    </p>Practice by saying “Time is O(…) because…, space is O(…) because…” after every problem you solve.<p><a
-            href="../" style="color:var(--c3);font-weight:600">&larr; More guides on Plain Dev by Aethreya</a></p>
-    </footer>
 </main>
 
-<script>
-    // =========================================================================
-    // 1. Helpers & External Guide Links
-    // =========================================================================
+<footer class="site-footer guide-footer">
+    <div class="container--guide">
+        <div class="site-footer__inner">
+            <div class="site-footer__links">
+                <p><a class="dl" href="#">Read the full written guide</a> for images, interview phrases and extra practice.</p>
+                <p>Practice by saying “Time is O(…) because…, space is O(…) because…” after every problem you solve.</p>
+                <p><a href="../">&larr; More guides on Plain Dev by Aethreya</a></p>
+            </div>
+        </div>
+    </div>
+</footer>
 
-    // Shorthand helper for selecting elements by ID
-    const $ = (id) => document.getElementById(id);
-
-    // Replace this URL with your Medium post link once published
-    const DOC_URL = 'https://medium.com/@akashgkrishna/big-o-notation-without-the-math-a-beginners-guide-with-diagrams-9ffb009c5016';
-
-    // Point all "Read the guide" links to DOC_URL and open safely in a new tab
-    document.querySelectorAll('a.dl').forEach((link) => {
-        link.href = DOC_URL;
-        link.target = '_blank';
-        link.rel = 'noopener';
-    });
-
-
-    // =========================================================================
-    // 2. Hero Complexity Bar Chart (Interactive Slider)
-    // =========================================================================
-
-    // Each entry: [Big O label, badge class, step-count formula for input size n]
-    const COMPLEXITIES = [
-        ['O(1)',       't1', (n) => 1],
-        ['O(log n)',   't2', (n) => Math.max(1, Math.ceil(Math.log2(n)))],
-        ['O(n)',       't3', (n) => n],
-        ['O(n log n)', 't4', (n) => Math.max(1, Math.round(n * Math.log2(n)))],
-        ['O(n²)',      't5', (n) => n * n]
-    ];
-
-    // CSS color variables matching each complexity row in order
-    const BAR_COLORS = ['--c1', '--c2', '--c3', '--c4', '--c5'];
-
-    // Recalculate step counts and render proportional bars whenever slider moves
-    function renderBars() {
-        const n = +$('n').value;
-        $('nv').textContent = n;
-
-        // Scale all bar widths relative to the slowest complexity: O(n²)
-        const maxSteps = n * n;
-        let html = '';
-
-        COMPLEXITIES.forEach(([label, , calcSteps], index) => {
-            const steps = calcSteps(n);
-            const widthPercent = (steps / maxSteps) * 100;
-
-            html += `
-                <div class="row">
-                    <b>${label}</b>
-                    <div class="bar" style="width:${widthPercent}%;background:var(${BAR_COLORS[index]})"></div>
-                    <i>${steps}</i>
-                </div>`;
-        });
-
-        $('bars').innerHTML = html;
-    }
-
-    $('n').addEventListener('input', renderBars);
-    renderBars();
-
-
-    // =========================================================================
-    // 3. Binary Search Step-by-Step Visualizer
-    // =========================================================================
-
-    const SORTED_ARRAY = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91];
-    let low, high, mid, steps, isDone;
-
-    // Populate the target dropdown, pre-selecting 23 as the default search value
-    $('tg').innerHTML = SORTED_ARRAY
-        .map((val) => `<option${val === 23 ? ' selected' : ''}>${val}</option>`)
-        .join('');
-
-    // Render the array boxes with visual states:
-    // - 'hit' : target found
-    // - 'mid' : middle element currently being inspected
-    // - 'out' : eliminated outside the active [low, high] search range
-    function renderArray(message) {
-        $('arr').innerHTML = SORTED_ARRAY.map((val, index) => {
-            let stateClass = '';
-            if (index === mid) {
-                stateClass = isDone ? 'hit' : 'mid';
-            } else if (index < low || index > high) {
-                stateClass = 'out';
-            }
-            return `<div class="box ${stateClass}">${val}</div>`;
-        }).join('');
-
-        $('msg').textContent = message;
-    }
-
-    // Reset search pointers and step counter back to the full array
-    function resetSearch() {
-        low = 0;
-        high = SORTED_ARRAY.length - 1;
-        mid = -1;
-        steps = 0;
-        isDone = false;
-        renderArray('Press Next step to check the middle item.');
-    }
-
-    // Perform a single binary search comparison and narrow the search bounds
-    function nextStep() {
-        if (isDone) return;
-
-        const target = +$('tg').value;
-        mid = (low + high) >> 1; // Fast integer midpoint: Math.floor((low + high) / 2)
-        steps++;
-
-        const currentVal = SORTED_ARRAY[mid];
-        let message;
-
-        if (currentVal === target) {
-            isDone = true;
-            const unit = steps > 1 ? 'steps' : 'step';
-            message = `Step ${steps}: index ${mid} holds ${currentVal}. Found it in ${steps} ${unit}!`;
-        } else if (currentVal < target) {
-            message = `Step ${steps}: ${currentVal} is less than ${target}, so drop the left half.`;
-            low = mid + 1;
-        } else {
-            message = `Step ${steps}: ${currentVal} is more than ${target}, so drop the right half.`;
-            high = mid - 1;
-        }
-
-        renderArray(message);
-    }
-
-    $('nx').addEventListener('click', nextStep);
-    $('rs').addEventListener('click', resetSearch);
-    $('tg').addEventListener('change', resetSearch);
-    resetSearch();
-
-
-    // =========================================================================
-    // 4. Interactive Self-Test Quiz
-    // =========================================================================
-
-    // Each entry: [code snippet, correct Big O answer, explanation shown when correct]
-    const QUIZ_QUESTIONS = [
-        [
-            'int x = list[0];',
-            'O(1)',
-            'One direct access, so the work never grows.'
-        ],
-        [
-            'for (int x : list) print(x);',
-            'O(n)',
-            'One loop over the list.'
-        ],
-        [
-            'for (int a : list)\n  for (int b : list)\n    print(a, b);',
-            'O(n²)',
-            'A loop inside a loop multiplies: n × n.'
-        ],
-        [
-            'for (int i = 1; i < n; i *= 2)\n  print(i);',
-            'O(log n)',
-            'i doubles each time, so it reaches n in very few steps.'
-        ]
-    ];
-
-    const ANSWER_OPTIONS = ['O(1)', 'O(log n)', 'O(n)', 'O(n²)'];
-
-    // Build all quiz cards and escape '<' in code snippets so HTML renders safely
-    $('quiz').innerHTML = QUIZ_QUESTIONS.map(([code, , ], index) => {
-        const escapedCode = code.replace(/</g, '&lt;');
-        const buttonsHtml = ANSWER_OPTIONS
-            .map((opt) => `<button>${opt}</button>`)
-            .join('');
-
-        return `
-            <div class="card" data-i="${index}">
-                <pre>${escapedCode}</pre>
-                <div class="opts">${buttonsHtml}</div>
-                <p class="fb" aria-live="polite"></p>
-            </div>`;
-    }).join('');
-
-    // Use event delegation on #quiz to handle clicks on any answer button
-    $('quiz').addEventListener('click', (event) => {
-        const btn = event.target.closest('button');
-        if (!btn) return;
-
-        const card = btn.closest('.card');
-        const [, correctAnswer, explanation] = QUIZ_QUESTIONS[+card.dataset.i];
-        const isCorrect = btn.textContent === correctAnswer;
-
-        // Clear previous selection states within this card before marking the new choice
-        card.querySelectorAll('button').forEach((b) => b.classList.remove('ok', 'no'));
-        btn.classList.add(isCorrect ? 'ok' : 'no');
-
-        card.querySelector('.fb').textContent = isCorrect
-            ? `Correct. ${explanation}`
-            : 'Not quite. Try again.';
-    });
-</script>
+<script type="module" src="big-o.js"></script>
+<script type="module" src="quiz/quiz-interactions.js"></script>
+<script type="module" src="../shared/js/node-mesh-bg.js"></script>
 </body>
 </html>

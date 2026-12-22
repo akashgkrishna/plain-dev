@@ -1,0 +1,67 @@
+/* Shared design tokens for the matte-black Swiss hairline instrument theme. */
+:root {
+    color-scheme: dark;
+
+    --color-background: #0a0a0c;
+    --color-panel: #111216;
+    --color-panel-raised: #16181e;
+    --color-border: #1f2128;
+    --color-border-strong: #2e323d;
+    --color-grid-line: #1f1f24;
+
+    --color-text: #f2f4f8;
+    --color-text-muted: #8e95a5;
+    --color-text-dim: #666d7a;
+
+    --color-accent-yellow: #f5c43d;
+    --color-accent-yellow-strong: #b98a13;
+    --color-accent-green: #2dd4a0;
+    --color-accent-cyan: #2dd4bf;
+    --color-accent-blue: #5ba4ff;
+    --color-accent-amber: #f5c43d;
+    --color-accent-rose: #f26d7d;
+
+    --complexity-constant: #34d399;
+    --complexity-log: #2dd4bf;
+    --complexity-linear: #5ba4ff;
+    --complexity-linearithmic: #f5c43d;
+    --complexity-quadratic: #f26d7d;
+
+    --gunmetal-light: #2e3440;
+    --gunmetal-dark: #23272f;
+    --gunmetal-rim: #434c5e;
+
+    /* Smoked Glass tokens — deeper, more refractive */
+    --glass-nav-bg: rgba(10, 10, 12, 0.65);
+    --glass-nav-blur: blur(16px) saturate(120%);
+    --glass-nav-border: rgba(255, 255, 255, 0.07);
+
+    --glass-console-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(18, 22, 30, 0.44) 45%, rgba(12, 15, 22, 0.38) 100%);
+    --glass-console-blur: blur(22px) saturate(150%);
+    --glass-console-border: rgba(255, 255, 255, 0.15);
+    --glass-console-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.05), 0 24px 60px rgba(0, 0, 0, 0.6);
+
+    --glass-card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(16, 20, 28, 0.40) 100%);
+    --glass-card-blur: blur(18px) saturate(140%);
+    --glass-card-border: rgba(255, 255, 255, 0.12);
+    --glass-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 40px rgba(0, 0, 0, 0.45);
+    --glass-card-hover-border: rgba(255, 255, 255, 0.16);
+
+    --glass-console-screen-bg: rgba(8, 10, 14, 0.72);
+    --glass-code-bg: rgba(10, 12, 16, 0.88);
+
+    --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --radius-small: 4px;
+    --radius-medium: 8px;
+    --radius-large: 14px;
+
+    --shadow-raised: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 24px rgba(0, 0, 0, 0.32);
+
+    --container-wide: 1440px;
+    --container-guide: 1080px;
+    --header-height: 76px;
+    --section-spacing: clamp(56px, 7vw, 88px);
+    --page-gutter: clamp(18px, 4vw, 56px);
+}

@@ -1,0 +1,246 @@
+/* Landing guide card grid with feature tile, accent rails, tags, and mini-graphics. */
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+.guide-card {
+    --guide-accent: var(--color-accent-cyan);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 286px;
+    padding: 20px;
+    overflow: hidden;
+    border: 1px solid var(--glass-card-border);
+    border-radius: var(--radius-medium);
+    background:
+        radial-gradient(circle at 88% 0%, color-mix(in srgb, var(--guide-accent) 7%, transparent), transparent 42%),
+        var(--glass-card-bg);
+    box-shadow: var(--glass-card-shadow);
+    backdrop-filter: var(--glass-card-blur);
+    -webkit-backdrop-filter: var(--glass-card-blur);
+}
+
+.guide-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--guide-accent), color-mix(in srgb, var(--guide-accent) 28%, transparent));
+    box-shadow: 0 0 18px color-mix(in srgb, var(--guide-accent) 55%, transparent);
+}
+
+.guide-card[data-guide-key="big-o"] {
+    --guide-accent: var(--color-accent-green);
+}
+
+.guide-card[data-guide-key="selenium"] {
+    --guide-accent: var(--color-accent-blue);
+}
+
+.guide-card[data-guide-key="rest-assured"] {
+    --guide-accent: var(--color-accent-cyan);
+}
+
+.guide-card[data-guide-key="java-collections"] {
+    --guide-accent: var(--color-accent-amber);
+}
+
+.guide-card[data-guide-key="sql"] {
+    --guide-accent: var(--color-accent-rose);
+}
+
+.guide-card[data-guide-key="test-framework"] {
+    --guide-accent: var(--color-accent-green);
+}
+
+.guide-card[data-guide-key="cicd"] {
+    --guide-accent: var(--color-accent-blue);
+}
+
+.guide-card--live {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-rows: auto 1fr auto;
+    gap: 12px 24px;
+    border-color: color-mix(in srgb, var(--guide-accent) 34%, #2a2f37);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.guide-card--live .guide-card__topline {
+    grid-column: 1 / -1;
+    grid-row: 1;
+}
+
+.guide-card--live .guide-card__body {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.guide-card--live .guide-card__visual {
+    grid-column: 2;
+    grid-row: 2;
+    height: auto;
+    min-height: 124px;
+}
+
+.guide-card--live .guide-card__meta {
+    grid-column: 1 / -1;
+    grid-row: 3;
+}
+
+.guide-card--live:hover {
+    transform: translateY(-3px);
+    border-color: var(--glass-card-hover-border);
+    box-shadow: 0 22px 42px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(45, 212, 160, 0.12);
+}
+
+.guide-card--soon {
+    background:
+        radial-gradient(circle at 88% 0%, color-mix(in srgb, var(--guide-accent) 4%, transparent), transparent 40%),
+        var(--glass-card-bg);
+}
+
+.guide-card--soon::before {
+    opacity: 0.55;
+    box-shadow: none;
+}
+
+.guide-card--soon .guide-card__visual {
+    opacity: 0.82;
+}
+
+.guide-card__topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.guide-card__number {
+    font: 500 12px/1 var(--font-mono);
+    letter-spacing: 0.12em;
+    color: var(--color-text-dim);
+}
+
+.guide-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.guide-card__title {
+    font: 600 19px/1.25 var(--font-sans);
+    letter-spacing: -0.022em;
+    color: var(--color-text);
+}
+
+.guide-card--live .guide-card__title {
+    font-size: clamp(22px, 2.2vw, 27px);
+}
+
+.guide-card--soon .guide-card__title {
+    color: #d7dce2;
+}
+
+.guide-card__description {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+}
+
+.guide-card--soon .guide-card__description {
+    color: #8b939e;
+}
+
+.guide-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.guide-card__tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 6px;
+    border: 1px solid color-mix(in srgb, var(--guide-accent) 26%, #2d333c);
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--guide-accent) 6%, #101318);
+    font: 500 9px/1.35 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--guide-accent) 62%, #b8bfc8);
+    white-space: nowrap;
+}
+
+.guide-card__visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 74px;
+    padding: 6px 8px;
+    overflow: hidden;
+    border: 1px solid var(--glass-card-border);
+    border-radius: 6px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 45%),
+        var(--glass-console-screen-bg);
+    box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.45);
+    color: var(--guide-accent);
+}
+
+.guide-card__visual svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.guide-card__meta {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    font: 500 10px/1.4 var(--font-mono);
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--color-text-dim);
+}
+
+.guide-card--soon .guide-card__topline .status-pill {
+    opacity: 0.8;
+}
+
+@media (max-width: 1100px) {
+    .guide-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .guide-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .guide-card--live {
+        grid-column: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-height: 0;
+    }
+
+    .guide-card--live .guide-card__visual {
+        height: 88px;
+        min-height: 0;
+    }
+}

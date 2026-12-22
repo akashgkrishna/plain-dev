@@ -1,0 +1,78 @@
+/* Big O self-test quiz: balanced 2x2 cards and live solved-progress badge. */
+.quiz-section__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.quiz-section__header .section-heading-block {
+    margin-bottom: 0;
+}
+
+.quiz-score-badge {
+    padding: 6px 13px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    background: var(--color-panel);
+    font: 500 11.5px/1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    transition: border-color 250ms ease, background-color 250ms ease, color 250ms ease;
+}
+
+.quiz-score-badge.is-complete {
+    border-color: var(--color-accent-green);
+    background: rgba(45, 212, 160, 0.14);
+    color: var(--color-accent-green);
+}
+
+.quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.quiz-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+}
+
+.quiz-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.quiz-card__hint {
+    font: 500 10px/1.4 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-dim);
+}
+
+.quiz-card .code-block {
+    display: flex;
+    align-items: center;
+    min-height: 88px;
+    margin: 0;
+}
+
+.quiz-card .quiz-feedback {
+    margin-top: auto;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+    .quiz-grid {
+        grid-template-columns: 1fr;
+    }
+}

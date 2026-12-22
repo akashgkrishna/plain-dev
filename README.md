@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="readmeLogo.png" alt="plain-dev by Aethreya" width="480" style="display: block; margin: 0 auto;">
+  <img src="shared/assets/brand/readmeLogo.png" alt="plain-dev by Aethreya" width="480" style="display: block; margin: 0 auto;">
 </p>
 
 <h3 align="center">Software testing and coding, explained in plain English.</h3>
 
 <p align="center">
   <a href="https://akashgkrishna.github.io/plain-dev/"><img src="https://img.shields.io/badge/Live-akashgkrishna.github.io%2Fplain--dev-16A34A?style=flat-square" alt="Live on GitHub Pages"></a>
-  <a href="#tech-stack"><img src="https://img.shields.io/badge/Dependencies-Zero-38BDF8?style=flat-square" alt="Zero Dependencies"></a>
+  <a href="#tech-stack"><img src="https://img.shields.io/badge/Runtime-Three.js%200.188-38BDF8?style=flat-square" alt="Three.js 0.188"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/akashgkrishna/plain-dev?style=flat-square&color=FBBF24" alt="License"></a>
 </p>
 
@@ -36,39 +36,60 @@
 
 ## Tech Stack
 
-Built intentionally lightweight so every guide loads instantaneously on GitHub Pages:
+Built intentionally lightweight so every guide loads quickly on GitHub Pages:
 
-* **Zero Frameworks & Zero Build Step:** Pure semantic HTML5, modern CSS, and dependency-free Vanilla JavaScript.
-* **Custom Brand Identity:** Inline SVG **plain-dev by Aethreya** lockup, full-bleed favicon (`icon2.png`), brand
-  assets (`logo.png`, `icon1.png`), and Open Graph social preview banner (`cover.png`).
-* **Adaptive Dark & Light Mode:** Automatic OS theme detection via `prefers-color-scheme` using CSS custom properties.
-* **Accessible & Responsive:** High-contrast keyboard focus rings, ARIA live regions for interactive demos, safe-area
-  inset handling, and `prefers-reduced-motion` support.
+* **No Frameworks & No Build Step:** Semantic HTML5, modern CSS, and native ES modules.
+* **Three.js Study Instrument:** Locally vendored, pinned Three.js `0.188.0` renders the 3D instrument on the landing
+  page and in the Big O binary-search stepper. A flat canvas fallback with DOM controls is used if WebGL is unavailable.
+* **Custom Brand Identity:** Inline SVG **plain-dev by Aethreya** lockup, full-bleed favicon, brand assets and Open Graph
+  social preview banner stored in `shared/assets/brand/`.
+* **Dark Instrument Theme:** Braun / Teenage Engineering inspired dark UI with Inter and IBM Plex Mono, shared design
+  tokens, and CSS hardware panels.
+* **Accessible & Responsive:** Keyboard focus rings, accessible overlay controls on the 3D instrument, ARIA live regions
+  for interactive demos, safe-area inset handling, and `prefers-reduced-motion` support.
 
 ### Repository Structure
 
+Feature code lives close to where it is used. Shared modules never import from `home/` or `big-o/`.
+
 ```text
 plain-dev/
-├── big-o/
-│   └── index.html      # Interactive Big O Notation guide
-├── cover.png           # Open Graph social preview banner
-├── icon1.png           # Brand icon asset (standard)
-├── icon2.png           # Full-bleed browser tab favicon
-├── index.html          # Live landing page & study guide directory
-├── LICENSE             # Repository license
-├── logo.png            # Full plain-dev by Aethreya logo lockup
-└── README.md           # Project documentation
+├── big-o/                  # Interactive Big O guide feature
+│   ├── binary-search/      # Binary-search instrument module and section controls
+│   ├── complexity-slider/  # Live complexity slider and bars
+│   ├── quiz/               # Quiz data, rendering, styles
+│   ├── big-o.css
+│   ├── big-o.js
+│   └── index.html          # Interactive Big O Notation guide
+├── home/                   # Landing page feature
+│   ├── about/
+│   ├── demos/
+│   ├── guides/
+│   ├── hero/
+│   ├── practice/
+│   ├── home.css
+│   └── home.js
+├── shared/                 # Reusable code shared by pages
+│   ├── assets/brand/       # cover.png, icon1.png, icon2.png, logo.png, readmeLogo.png
+│   ├── footer/
+│   ├── instrument/         # Flat DOM/SVG instrument slab and shared console API
+│   ├── navigation/
+│   ├── styles/             # tokens.css, base.css, components.css
+│   └── vendor/three/       # Pinned Three.js 0.188.0 ES modules and addons
+├── index.html              # Landing page & study guide directory
+├── LICENSE                 # Repository license
+└── README.md               # Project documentation
 ```
 
 ---
 
 ## Run Locally
 
-No `npm install` or build tools required. Clone the repository and open `index.html` directly in your browser, or run a
-local static server:
+No `npm install` or build tools required. Because the pages use ES modules, serve the repository over HTTP rather
+than opening `index.html` directly from the filesystem:
 
 ```bash
-git clone [https://github.com/akashgkrishna/plain-dev.git](https://github.com/akashgkrishna/plain-dev.git)
+git clone https://github.com/akashgkrishna/plain-dev.git
 cd plain-dev
 
 # Serve locally using Python

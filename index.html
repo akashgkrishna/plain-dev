@@ -10,11 +10,13 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Plain Dev: Software Testing and Coding Guides in Plain English">
     <meta property="og:description"
-          content="Interactive study guides with tiny examples, live demos and practice questions. No jargon, no heavy maths.">
+          content="Interactive study guides with tiny examples, live demos and practice questions. No jargon, no heavy math.">
     <meta property="og:url" content="https://akashgkrishna.github.io/plain-dev/">
-    <meta property="og:image" content="https://akashgkrishna.github.io/plain-dev/cover.png">
+    <meta property="og:image" content="https://akashgkrishna.github.io/plain-dev/shared/assets/brand/cover.png">
     <meta name="twitter:card" content="summary_large_image">
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap"
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
           rel="stylesheet">
     <script type="application/ld+json">{
         "@context": "https://schema.org",
@@ -23,337 +25,41 @@
         "description": "Interactive study guides for testers and developers, explained in plain English.",
         "url": "https://akashgkrishna.github.io/plain-dev/"
     }</script>
-    <style>
-        /* =========================================================================
-           1. Theme Variables & Safe-Area Insets
-           ========================================================================= */
 
-        /* Default light theme color palette & mobile notch safe-area spacing */
-        :root {
-            --bg: #FBFAFF;
-            --fg: #17153B;
-            --mut: #5B5878;
-            --card: #fff;
-            --bd: #E4E1F5;
-            --hero: #17153B;
+    <link rel="icon" type="image/png" href="shared/assets/brand/icon2.png">
+    <link rel="stylesheet" href="shared/styles/tokens.css">
+    <link rel="stylesheet" href="shared/styles/base.css">
+    <link rel="stylesheet" href="shared/styles/components.css">
+    <link rel="stylesheet" href="shared/navigation/site-navigation.css">
+    <link rel="stylesheet" href="shared/footer/site-footer.css">
+    <link rel="stylesheet" href="shared/instrument/instrument.css">
+    <link rel="stylesheet" href="home/home.css">
+    <link rel="stylesheet" href="home/hero/hero.css">
+    <link rel="stylesheet" href="home/guides/guides.css">
+    <link rel="stylesheet" href="home/demos/demos.css">
+    <link rel="stylesheet" href="home/practice/practice.css">
+    <link rel="stylesheet" href="home/about/about.css">
 
-            /* Accent colors used for card top borders, status pills, and focus rings */
-            --c1: #16A34A;
-            --c2: #0891B2;
-            --c3: #4F46E5;
-            --c4: #EA580C;
-            --c5: #E11D48;
-
-            box-sizing: border-box;
-            padding-top: env(safe-area-inset-top, 0px);
-            padding-bottom: env(safe-area-inset-bottom, 0px);
+    <script type="importmap">{
+        "imports": {
+            "three": "./shared/vendor/three/three.module.min.js",
+            "three/addons/": "./shared/vendor/three/addons/"
         }
-
-        /* Automatic OS dark mode (unless overridden with data-theme="light") */
-        @media (prefers-color-scheme: dark) {
-            :root:not([data-theme="light"]) {
-                --bg: #0F0E24;
-                --fg: #EEEDFB;
-                --mut: #A9A6C9;
-                --card: #1A1838;
-                --bd: #2D2A58;
-                --hero: #1A1838;
-                --c1: #4ADE80;
-                --c2: #22D3EE;
-                --c3: #818CF8;
-                --c4: #FB923C;
-                --c5: #FB7185;
-            }
-        }
-
-        /* Explicit dark mode override when data-theme="dark" is set */
-        :root[data-theme="dark"] {
-            --bg: #0F0E24;
-            --fg: #EEEDFB;
-            --mut: #A9A6C9;
-            --card: #1A1838;
-            --bd: #2D2A58;
-            --hero: #1A1838;
-            --c1: #4ADE80;
-            --c2: #22D3EE;
-            --c3: #818CF8;
-            --c4: #FB923C;
-            --c5: #FB7185;
-        }
-
-
-        /* =========================================================================
-           2. Base Reset, Typography & Layout Container
-           ========================================================================= */
-
-        html {
-            scroll-padding-top: env(safe-area-inset-top, 0px);
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--fg);
-            font: 400 18px/1.65 Figtree, system-ui, sans-serif;
-        }
-
-        h1, h2, h3 {
-            font-family: 'Bricolage Grotesque', Figtree, system-ui, sans-serif;
-            line-height: 1.1;
-            margin: 0;
-        }
-
-        /* Centered page container with horizontal gutters */
-        .wrap {
-            max-width: 980px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-
-        /* =========================================================================
-           3. Hero Banner & Brand Lockup
-           ========================================================================= */
-
-        .hero {
-            background: var(--hero);
-            color: #fff;
-            padding: 64px 0 60px;
-        }
-
-        /* Horizontal lockup pairing the SVG code/checkmark icon with the wordmark */
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: clamp(16px, 2.5vw, 24px);
-            margin-bottom: 24px;
-        }
-
-        .brand-mark {
-            width: clamp(82px, 14vw, 122px);
-            height: auto;
-            flex-shrink: 0;
-        }
-
-        .brand-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        h1 {
-            font-size: clamp(46px, 9vw, 82px);
-            font-weight: 800;
-            letter-spacing: -.025em;
-            line-height: 1;
-            color: #fff;
-        }
-
-        h1 .dev {
-            color: #38BDF8;
-        }
-
-        .brand-by {
-            font-family: Figtree, system-ui, sans-serif;
-            font-size: clamp(11px, 1.6vw, 13px);
-            font-weight: 600;
-            letter-spacing: .26em;
-            text-transform: uppercase;
-            color: #B8B4E3;
-            margin-top: 6px;
-            padding-left: 2px;
-        }
-
-        .tag {
-            font-size: clamp(21px, 3.6vw, 29px);
-            color: #F3F2FF;
-            margin: 6px 0 10px;
-            max-width: 24em;
-            font-family: 'Bricolage Grotesque', sans-serif;
-            font-weight: 600;
-            line-height: 1.25;
-        }
-
-        .tag span {
-            color: #FBBF24;
-        }
-
-        .sub {
-            color: #CFCBF5;
-            margin: 0 0 28px;
-            max-width: 34em;
-        }
-
-
-        /* =========================================================================
-           4. Buttons & Keyboard Focus States
-           ========================================================================= */
-
-        .btn {
-            display: inline-block;
-            background: #FBBF24;
-            color: #17153B;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 12px;
-            padding: 12px 22px;
-            min-height: 44px;
-        }
-
-        /* High-contrast outline for keyboard navigation accessibility */
-        .btn:focus-visible,
-        .g:focus-visible,
-        a:focus-visible {
-            outline: 3px solid var(--c4);
-            outline-offset: 3px;
-        }
-
-
-        /* =========================================================================
-           5. Content Sections & Study Guide Cards
-           ========================================================================= */
-
-        section {
-            padding: 48px 0 8px;
-        }
-
-        h2 {
-            font-size: clamp(26px, 5vw, 36px);
-            font-weight: 800;
-            margin-bottom: 16px;
-        }
-
-        /* Responsive auto-filling card grid */
-        .grid {
-            display: grid;
-            gap: 16px;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-        }
-
-        /* Individual guide card; uses per-card --k custom property for top accent */
-        .g {
-            display: block;
-            background: var(--card);
-            border: 1px solid var(--bd);
-            border-top: 6px solid var(--k);
-            border-radius: 16px;
-            padding: 18px 20px 20px;
-            color: inherit;
-            text-decoration: none;
-        }
-
-        /* Hover lift effect applied only to live, clickable guide links */
-        a.g {
-            transition: transform .15s, box-shadow .15s;
-        }
-
-        a.g:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 24px rgba(23, 21, 59, .14);
-        }
-
-        .g h3 {
-            font-size: 21px;
-            margin: 10px 0 6px;
-        }
-
-        .g p {
-            margin: 0;
-            font-size: 16px;
-            color: var(--mut);
-        }
-
-        /* Status badge ("Live" / "Coming soon") */
-        .pill {
-            display: inline-block;
-            font-size: 13px;
-            font-weight: 600;
-            border-radius: 999px;
-            padding: 2px 10px;
-            background: var(--k);
-            color: #fff;
-        }
-
-        /* Muted styling for upcoming, non-clickable guides */
-        .soon {
-            opacity: .62;
-        }
-
-        .soon .pill {
-            background: var(--mut);
-        }
-
-        .meta {
-            margin-top: 12px !important;
-            font-size: 14px !important;
-        }
-
-
-        /* =========================================================================
-           6. "How Every Guide Works" Cards
-           ========================================================================= */
-
-        .how {
-            display: grid;
-            gap: 14px;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        }
-
-        .how div {
-            background: var(--card);
-            border: 1px solid var(--bd);
-            border-radius: 14px;
-            padding: 16px 18px;
-        }
-
-        .how b {
-            font-family: 'Bricolage Grotesque', sans-serif;
-            font-size: 19px;
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .how p {
-            margin: 0;
-            color: var(--mut);
-            font-size: 16px;
-        }
-
-
-        /* =========================================================================
-           7. Footer & Motion Accessibility
-           ========================================================================= */
-
-        footer {
-            padding: 44px 0 60px;
-            color: var(--mut);
-            font-size: 15px;
-        }
-
-        /* Disable card hover animations for users who prefer reduced motion */
-        @media (prefers-reduced-motion: reduce) {
-            a.g {
-                transition: none;
-            }
-        }
-    </style>
-
-    <link rel="icon" type="image/png" href="icon2.png">
+    }</script>
 
     <!-- Cloudflare Web Analytics -->
     <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
             data-cf-beacon='{"token": "21de2e9f997b4b2199d23417c018332b"}'></script>
     <!-- End Cloudflare Web Analytics -->
-
 </head>
-<body>
-<header class="hero">
-    <div class="wrap">
-        <div class="brand">
-            <svg class="brand-mark" viewBox="4 2 98 78" fill="none" xmlns="http://www.w3.org/2000/svg"
+<body data-nav-section="guides">
+<canvas id="node-mesh-bg" aria-hidden="true"></canvas>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="site-header" data-site-header>
+    <div class="site-header__inner">
+        <a class="site-brand" href="./" aria-label="Plain Dev by Aethreya home">
+            <svg class="site-brand__mark" viewBox="4 2 98 78" fill="none" xmlns="http://www.w3.org/2000/svg"
                  aria-hidden="true">
                 <path d="M34 22L12 46L34 70" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"
                       stroke-linejoin="round"/>
@@ -365,61 +71,481 @@
                 <path d="M86 18L92 12" stroke="#4ADE80" stroke-width="4.5" stroke-linecap="round"/>
                 <path d="M90 26H98" stroke="#4ADE80" stroke-width="4.5" stroke-linecap="round"/>
             </svg>
-            <div class="brand-text">
-                <h1>plain-<span class="dev">dev</span></h1>
-                <span class="brand-by">by Aethreya</span>
-            </div>
-        </div>
-        <p class="tag">Software testing and coding, explained in <span>plain English.</span></p>
-        <p class="sub">Interactive study guides with tiny examples, live demos and practice questions. No jargon and no
-            heavy maths.</p>
-        <a class="btn" href="big-o/">Start with Big O</a>
+            <span class="site-brand__text">
+                <span class="site-brand__name">plain-dev</span>
+                <span class="site-brand__byline">By Aethreya</span>
+            </span>
+        </a>
+        <button class="site-nav-toggle" type="button" data-nav-toggle aria-expanded="false"
+                aria-controls="primary-navigation" aria-label="Open navigation menu">
+            <span class="site-nav-toggle__bars" aria-hidden="true"></span>
+            <span>Menu</span>
+        </button>
+        <nav class="primary-nav" id="primary-navigation" aria-label="Primary">
+            <ul class="primary-nav__list">
+                <li class="primary-nav__item"><a class="primary-nav__link" href="#guides" data-section-link="guides">Guides</a></li>
+                <li class="primary-nav__item"><a class="primary-nav__link" href="#interactive-demos" data-section-link="interactive-demos">Interactive Demos</a></li>
+                <li class="primary-nav__item"><a class="primary-nav__link" href="#practice" data-section-link="practice">Practice</a></li>
+                <li class="primary-nav__item"><a class="primary-nav__link" href="#about" data-section-link="about">About</a></li>
+                <li class="primary-nav__item primary-nav__mobile-cta">
+                    <a class="button button--outline" href="big-o/">Start with Big O <span class="button__arrow" aria-hidden="true">↗</span></a>
+                </li>
+            </ul>
+        </nav>
+        <a class="button button--outline site-header__cta" href="big-o/">Start with Big O <span class="button__arrow" aria-hidden="true">↗</span></a>
     </div>
 </header>
 
-<main class="wrap">
-    <section>
-        <h2>Guides</h2>
-        <div class="grid">
-            <a class="g" style="--k:var(--c1)" href="big-o/"><span class="pill">Live</span>
-                <h3>Big O Notation Without the Math</h3>
-                <p>Time and space complexity with a live slider, a binary search stepper and a quiz.</p>
-                <p class="meta">Java · Algorithms · Interactive</p></a>
-            <div class="g soon" style="--k:var(--c3)" aria-disabled="true"><span class="pill">Coming soon</span>
-                <h3>Selenium WebDriver Essentials</h3>
-                <p>Locators, waits and the Page Object Model, step by step.</p></div>
-            <div class="g soon" style="--k:var(--c2)" aria-disabled="true"><span class="pill">Coming soon</span>
-                <h3>REST Assured for Beginners</h3>
-                <p>Write your first API tests in Java: GET, POST, assertions and chaining.</p></div>
-            <div class="g soon" style="--k:var(--c4)" aria-disabled="true"><span class="pill">Coming soon</span>
-                <h3>Java Collections Made Simple</h3>
-                <p>ArrayList, HashMap and HashSet, and when to use each.</p></div>
-            <div class="g soon" style="--k:var(--c5)" aria-disabled="true"><span class="pill">Coming soon</span>
-                <h3>SQL for Testers</h3>
-                <p>Joins, group by and window functions with tiny tables.</p></div>
-            <div class="g soon" style="--k:var(--c1)" aria-disabled="true"><span class="pill">Coming soon</span>
-                <h3>Test Framework Design</h3>
-                <p>Build a clean, scalable automation framework.</p></div>
-            <div class="g soon" style="--k:var(--c3)" aria-disabled="true"><span class="pill">Coming soon</span>
-                <h3>CI/CD for Test Automation</h3>
-                <p>Run your tests on every push with GitHub Actions.</p></div>
+<nav class="section-rail" aria-label="Page sections">
+    <span class="section-rail__label" data-section-rail-label>Guides</span>
+    <div class="section-rail__dots">
+        <a class="section-rail__dot" href="#guides" data-section-rail-link="guides" aria-label="Guides"></a>
+        <a class="section-rail__dot" href="#interactive-demos" data-section-rail-link="interactive-demos" aria-label="Interactive Demos"></a>
+        <a class="section-rail__dot" href="#practice" data-section-rail-link="practice" aria-label="Practice"></a>
+        <a class="section-rail__dot" href="#about" data-section-rail-link="about" aria-label="About"></a>
+    </div>
+</nav>
+
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero__spotlight" data-hero-spotlight aria-hidden="true"></div>
+    <div class="container hero__inner">
+        <div class="hero__copy">
+            <div class="hero__eyebrow">
+                <span class="index-bracket" aria-hidden="true">01</span>
+                <span class="mono-label">Study guides // no jargon</span>
+            </div>
+            <h1 class="hero__title" id="hero-title">Software testing and coding, explained in <span class="hero__title-accent">plain English.</span></h1>
+            <p class="hero__subtitle">Interactive study guides with tiny examples, live demos and practice questions. No
+                jargon and no heavy math.</p>
+            <div class="hero__actions">
+                <a class="button button--primary" href="big-o/">Start with Big O <span class="button__arrow" aria-hidden="true">↗</span></a>
+                <a class="button button--outline" href="#interactive-demos">Explore demos <span class="button__play" aria-hidden="true"></span></a>
+            </div>
+        </div>
+
+        <div class="hero__stage">
+            <div class="hero__console" data-hero-console>
+                <div class="instrument-stage" data-instrument="landing"></div>
+            </div>
+        </div>
+
+        <aside class="hero__features" aria-label="What is inside">
+            <ul class="hero__feature-list">
+                <li class="hero__feature" data-highlight="slider" tabindex="0">
+                    <span class="hero__feature-tag">[ LIVE ]</span>
+                    <span class="hero__feature-label">Live complexity slider</span>
+                </li>
+                <li class="hero__feature" data-highlight="array" tabindex="0">
+                    <span class="hero__feature-tag">[ STEP ]</span>
+                    <span class="hero__feature-label">Binary search stepper</span>
+                </li>
+                <li class="hero__feature" data-highlight="status" tabindex="0">
+                    <span class="hero__feature-tag">[ CODE ]</span>
+                    <span class="hero__feature-label">Tiny Java examples</span>
+                </li>
+                <li class="hero__feature" data-highlight="status" tabindex="0">
+                    <span class="hero__feature-tag">[ QUIZ ]</span>
+                    <span class="hero__feature-label">Practice quiz</span>
+                </li>
+                <li class="hero__feature" data-highlight="graph" tabindex="0">
+                    <span class="hero__feature-tag">[ MATH ]</span>
+                    <span class="hero__feature-label">No heavy math</span>
+                </li>
+            </ul>
+            <a class="text-link hero__feature-link" href="big-o/">Open Big O guide <span aria-hidden="true">↗</span></a>
+        </aside>
+    </div>
+</section>
+
+<main class="landing-main" id="main-content">
+    <section class="landing-section landing-section--grid" id="guides" aria-labelledby="guides-title">
+        <div class="container">
+            <div class="landing-section__header">
+                <div class="section-heading-block">
+                    <div class="section-heading-block__eyebrow"><span>01 // Library</span></div>
+                    <h2 class="section-heading-block__title" id="guides-title">Guides</h2>
+                </div>
+                <span class="mono-label landing-section__aside">7 guides // 1 live</span>
+            </div>
+            <div class="guide-grid" data-guide-list>
+                <a class="guide-card guide-card--live" href="big-o/" data-guide-key="big-o" data-guide-status="live">
+                    <div class="guide-card__topline">
+                        <span class="status-pill status-pill--live">Live</span>
+                        <span class="guide-card__number">01</span>
+                    </div>
+                    <div class="guide-card__body">
+                        <h3 class="guide-card__title">Big O Notation Without the Math</h3>
+                        <p class="guide-card__description">Time and space complexity with a live slider, a binary search stepper and a quiz.</p>
+                        <div class="guide-card__tags" aria-label="Topics">
+                            <span class="guide-card__tag">Slider</span>
+                            <span class="guide-card__tag">Stepper</span>
+                            <span class="guide-card__tag">Quiz</span>
+                        </div>
+                    </div>
+                    <div class="guide-card__visual" aria-hidden="true">
+                        <svg viewBox="0 0 220 76" focusable="false">
+                            <path d="M18 12V64H208" fill="none" stroke="#4d5865" stroke-width="1.2"/>
+                            <path d="M18 54L208 16" fill="none" stroke="#7b8490" stroke-width="1.3" stroke-dasharray="4 5"/>
+                            <path d="M18 53C64 33 124 25 208 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M144 28V64" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/>
+                            <circle cx="144" cy="28.5" r="4" fill="currentColor"/>
+                            <circle cx="144" cy="28.5" r="8" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+                        </svg>
+                    </div>
+                    <p class="guide-card__meta">Java · Algorithms · Interactive</p>
+                </a>
+                <div class="guide-card guide-card--soon" data-guide-key="selenium" data-guide-status="coming-soon" aria-disabled="true">
+                    <div class="guide-card__topline">
+                        <span class="status-pill status-pill--amber">Coming soon</span>
+                        <span class="guide-card__number">02</span>
+                    </div>
+                    <div class="guide-card__body">
+                        <h3 class="guide-card__title">Selenium WebDriver Essentials</h3>
+                        <p class="guide-card__description">Locators, waits and the Page Object Model, step by step.</p>
+                        <div class="guide-card__tags" aria-label="Topics">
+                            <span class="guide-card__tag">Locators</span>
+                            <span class="guide-card__tag">Waits</span>
+                            <span class="guide-card__tag">POM</span>
+                        </div>
+                    </div>
+                    <div class="guide-card__visual" aria-hidden="true">
+                        <svg viewBox="0 0 220 76" focusable="false">
+                            <rect x="22" y="12" width="176" height="52" rx="6" fill="none" stroke="#4d5865" stroke-width="1.2"/>
+                            <path d="M22 25H198" fill="none" stroke="#4d5865" stroke-width="1.2"/>
+                            <circle cx="32" cy="18.5" r="1.7" fill="#7b8490"/>
+                            <circle cx="39" cy="18.5" r="1.7" fill="#7b8490"/>
+                            <circle cx="46" cy="18.5" r="1.7" fill="#7b8490"/>
+                            <rect x="64" y="36" width="62" height="18" rx="4" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.4"/>
+                            <path d="M150 34L164 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M151 48L164 48L164 35" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <p class="guide-card__meta">Java · Browser automation</p>
+                </div>
+                <div class="guide-card guide-card--soon" data-guide-key="rest-assured" data-guide-status="coming-soon" aria-disabled="true">
+                    <div class="guide-card__topline">
+                        <span class="status-pill status-pill--amber">Coming soon</span>
+                        <span class="guide-card__number">03</span>
+                    </div>
+                    <div class="guide-card__body">
+                        <h3 class="guide-card__title">REST Assured for Beginners</h3>
+                        <p class="guide-card__description">Write your first API tests in Java: GET, POST, assertions and chaining.</p>
+                        <div class="guide-card__tags" aria-label="Topics">
+                            <span class="guide-card__tag">GET</span>
+                            <span class="guide-card__tag">POST</span>
+                            <span class="guide-card__tag">Checks</span>
+                        </div>
+                    </div>
+                    <div class="guide-card__visual" aria-hidden="true">
+                        <svg viewBox="0 0 220 76" focusable="false">
+                            <rect x="16" y="18" width="58" height="40" rx="5" fill="none" stroke="#4d5865" stroke-width="1.2"/>
+                            <rect x="24" y="27" width="24" height="4" rx="2" fill="currentColor" opacity="0.8"/>
+                            <path d="M24 37H62M24 44H54" fill="none" stroke="#65707d" stroke-width="1.2"/>
+                            <path d="M82 38H118" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M112 33L118 38L112 43" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="126" y="14" width="78" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                            <path d="M136 26H174M136 34H186M136 42H164" fill="none" stroke="#65707d" stroke-width="1.2"/>
+                            <circle cx="190" cy="54" r="6" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.3"/>
+                            <path d="M187 54L189.5 56.5L194 51.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <p class="guide-card__meta">Java · API testing</p>
+                </div>
+                <div class="guide-card guide-card--soon" data-guide-key="java-collections" data-guide-status="coming-soon" aria-disabled="true">
+                    <div class="guide-card__topline">
+                        <span class="status-pill status-pill--amber">Coming soon</span>
+                        <span class="guide-card__number">04</span>
+                    </div>
+                    <div class="guide-card__body">
+                        <h3 class="guide-card__title">Java Collections Made Simple</h3>
+                        <p class="guide-card__description">ArrayList, HashMap and HashSet, and when to use each.</p>
+                        <div class="guide-card__tags" aria-label="Topics">
+                            <span class="guide-card__tag">List</span>
+                            <span class="guide-card__tag">Map</span>
+                            <span class="guide-card__tag">Set</span>
+                        </div>
+                    </div>
+                    <div class="guide-card__visual" aria-hidden="true">
+                        <svg viewBox="0 0 220 76" focusable="false">
+                            <rect x="18" y="16" width="50" height="44" rx="4" fill="none" stroke="#4d5865" stroke-width="1.2"/>
+                            <path d="M26 27H60M26 37H60M26 47H60" fill="none" stroke="#7b8490" stroke-width="1.4" stroke-linecap="round"/>
+                            <rect x="84" y="16" width="52" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                            <path d="M110 16V60M84 38H136" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+                            <circle cx="97" cy="27" r="2.5" fill="currentColor"/>
+                            <circle cx="123" cy="49" r="2.5" fill="currentColor"/>
+                            <circle cx="164" cy="27" r="8" fill="none" stroke="#4d5865" stroke-width="1.3"/>
+                            <circle cx="184" cy="38" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                            <circle cx="164" cy="49" r="8" fill="none" stroke="#4d5865" stroke-width="1.3"/>
+                        </svg>
+                    </div>
+                    <p class="guide-card__meta">Java · Data structures</p>
+                </div>
+                <div class="guide-card guide-card--soon" data-guide-key="sql" data-guide-status="coming-soon" aria-disabled="true">
+                    <div class="guide-card__topline">
+                        <span class="status-pill status-pill--amber">Coming soon</span>
+                        <span class="guide-card__number">05</span>
+                    </div>
+                    <div class="guide-card__body">
+                        <h3 class="guide-card__title">SQL for Testers</h3>
+                        <p class="guide-card__description">Joins, group by and window functions with tiny tables.</p>
+                        <div class="guide-card__tags" aria-label="Topics">
+                            <span class="guide-card__tag">Joins</span>
+                            <span class="guide-card__tag">Group by</span>
+                            <span class="guide-card__tag">Windows</span>
+                        </div>
+                    </div>
+                    <div class="guide-card__visual" aria-hidden="true">
+                        <svg viewBox="0 0 220 76" focusable="false">
+                            <rect x="18" y="14" width="76" height="48" rx="4" fill="none" stroke="#4d5865" stroke-width="1.2"/>
+                            <path d="M18 27H94M18 39H94" fill="none" stroke="#4d5865" stroke-width="1.2"/>
+                            <rect x="22" y="30" width="68" height="7" rx="2" fill="currentColor" opacity="0.18"/>
+                            <rect x="126" y="14" width="76" height="48" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                            <path d="M126 27H202M126 39H202" fill="none" stroke="currentColor" stroke-width="1" opacity="0.55"/>
+                            <path d="M80 34H102C112 34 112 42 126 42" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 4"/>
+                        </svg>
+                    </div>
+                    <p class="guide-card__meta">SQL · Databases</p>
+                </div>
+                <div class="guide-card guide-card--soon" data-guide-key="test-framework" data-guide-status="coming-soon" aria-disabled="true">
+                    <div class="guide-card__topline">
+                        <span class="status-pill status-pill--amber">Coming soon</span>
+                        <span class="guide-card__number">06</span>
+                    </div>
+                    <div class="guide-card__body">
+                        <h3 class="guide-card__title">Test Framework Design</h3>
+                        <p class="guide-card__description">Build a clean, scalable automation framework.</p>
+                        <div class="guide-card__tags" aria-label="Topics">
+                            <span class="guide-card__tag">Patterns</span>
+                            <span class="guide-card__tag">Structure</span>
+                            <span class="guide-card__tag">Scale</span>
+                        </div>
+                    </div>
+                    <div class="guide-card__visual" aria-hidden="true">
+                        <svg viewBox="0 0 220 76" focusable="false">
+                            <rect x="22" y="14" width="48" height="18" rx="3" fill="none" stroke="#4d5865" stroke-width="1.2"/>
+                            <rect x="86" y="14" width="48" height="18" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.4"/>
+                            <rect x="150" y="14" width="48" height="18" rx="3" fill="none" stroke="#4d5865" stroke-width="1.2"/>
+                            <rect x="22" y="44" width="48" height="18" rx="3" fill="none" stroke="#4d5865" stroke-width="1.2"/>
+                            <rect x="86" y="44" width="48" height="18" rx="3" fill="none" stroke="#4d5865" stroke-width="1.2"/>
+                            <rect x="150" y="44" width="48" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                            <path d="M70 23H86M134 23H150M70 53H86M134 53H150M110 32V44" fill="none" stroke="currentColor" stroke-width="1" opacity="0.55" stroke-dasharray="3 4"/>
+                            <path d="M104 23L108 27L115 19" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <p class="guide-card__meta">Java · Architecture</p>
+                </div>
+                <div class="guide-card guide-card--soon" data-guide-key="cicd" data-guide-status="coming-soon" aria-disabled="true">
+                    <div class="guide-card__topline">
+                        <span class="status-pill status-pill--amber">Coming soon</span>
+                        <span class="guide-card__number">07</span>
+                    </div>
+                    <div class="guide-card__body">
+                        <h3 class="guide-card__title">CI/CD for Test Automation</h3>
+                        <p class="guide-card__description">Run your tests on every push with GitHub Actions.</p>
+                        <div class="guide-card__tags" aria-label="Topics">
+                            <span class="guide-card__tag">Pipeline</span>
+                            <span class="guide-card__tag">Actions</span>
+                            <span class="guide-card__tag">Tests</span>
+                        </div>
+                    </div>
+                    <div class="guide-card__visual" aria-hidden="true">
+                        <svg viewBox="0 0 220 76" focusable="false">
+                            <circle cx="30" cy="38" r="7" fill="none" stroke="#4d5865" stroke-width="1.3"/>
+                            <circle cx="110" cy="38" r="7" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.4"/>
+                            <circle cx="190" cy="38" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                            <path d="M37 38H103M117 38H183" fill="none" stroke="#65707d" stroke-width="1.2" stroke-dasharray="4 4"/>
+                            <path d="M99 33L105 38L99 43M179 33L185 38L179 43" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M27 38L29.5 40.5L34 35.5M187 38L189.5 40.5L194 35.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <p class="guide-card__meta">DevOps · Automation</p>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section>
-        <h2>How every guide works</h2>
-        <div class="how">
-            <div><b>1. Tiny examples first</b>
-                <p>You see the idea in a few lines of code before any theory.</p></div>
-            <div><b>2. Play with it</b>
-                <p>Sliders, steppers and quizzes let you see how things behave.</p></div>
-            <div><b>3. Practise, then check</b>
-                <p>Questions come first and answers come after, like a real interview.</p></div>
+    <section class="landing-section" id="interactive-demos" aria-labelledby="demos-title">
+        <div class="container">
+            <div class="landing-section__header">
+                <div class="section-heading-block">
+                    <div class="section-heading-block__eyebrow"><span>02 // Try it live</span></div>
+                    <h2 class="section-heading-block__title" id="demos-title">Interactive Demos</h2>
+                    <p class="section-heading-block__intro">Play with the ideas instead of only reading about them. Every
+                        demo opens straight inside the Big O guide.</p>
+                </div>
+            </div>
+            <div class="demo-grid">
+                <article class="demo-tile">
+                    <div class="demo-tile__topline">
+                        <span class="mono-label">Demo 01</span>
+                        <span class="status-pill status-pill--live">Live</span>
+                    </div>
+                    <div class="demo-tile__visual">
+                        <div class="mini-complexity-slider" data-demo-slider>
+                            <div class="mini-complexity-slider__header">
+                                <span class="mono-label">INPUT N</span>
+                                <span class="mini-complexity-slider__value" data-slider-value>n = 20</span>
+                            </div>
+                            <input class="mini-slider" type="range" min="5" max="50" value="20" aria-label="Input size n">
+                            <div class="mini-complexity-bars" data-complexity-bars>
+                                <div class="mini-complexity-row">
+                                    <span class="mini-complexity-row__label">O(1)</span>
+                                    <div class="mini-complexity-row__track"><div class="mini-complexity-row__bar mini-complexity-row__bar--green" style="width: 8%"></div></div>
+                                </div>
+                                <div class="mini-complexity-row">
+                                    <span class="mini-complexity-row__label">O(log n)</span>
+                                    <div class="mini-complexity-row__track"><div class="mini-complexity-row__bar mini-complexity-row__bar--cyan" style="width: 35%"></div></div>
+                                </div>
+                                <div class="mini-complexity-row">
+                                    <span class="mini-complexity-row__label">O(n)</span>
+                                    <div class="mini-complexity-row__track"><div class="mini-complexity-row__bar mini-complexity-row__bar--blue" style="width: 32%"></div></div>
+                                </div>
+                                <div class="mini-complexity-row">
+                                    <span class="mini-complexity-row__label">O(n²)</span>
+                                    <div class="mini-complexity-row__track"><div class="mini-complexity-row__bar mini-complexity-row__bar--rose" style="width: 18%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="demo-tile__title">Live Complexity Slider</h3>
+                    <p class="demo-tile__description">Drag the input size from 10 items upward and watch O(1), O(log n),
+                        O(n), O(n log n) and O(n²) grow side by side.</p>
+                    <a class="demo-tile__action" href="big-o/#complexity-slider">Open demo <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="demo-tile">
+                    <div class="demo-tile__topline">
+                        <span class="mono-label">Demo 02</span>
+                        <span class="status-pill status-pill--live">Live</span>
+                    </div>
+                    <div class="demo-tile__visual" aria-hidden="true">
+                        <div class="binary-preview" data-binary-preview>
+                            <div class="binary-preview__header">
+                                <span>TARGET: 16</span>
+                                <span class="binary-preview__status" data-binary-status>STEP 1: MID 8</span>
+                            </div>
+                            <div class="binary-preview__cells">
+                                <div class="binary-preview__cell" data-cell="0">2</div>
+                                <div class="binary-preview__cell" data-cell="1">5</div>
+                                <div class="binary-preview__cell mid" data-cell="2">8</div>
+                                <div class="binary-preview__cell" data-cell="3">12</div>
+                                <div class="binary-preview__cell" data-cell="4">16</div>
+                                <div class="binary-preview__cell" data-cell="5">23</div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="demo-tile__title">Binary Search Stepper</h3>
+                    <p class="demo-tile__description">Pick a target in a sorted list, then step through each midpoint
+                        comparison and see half the list drop away.</p>
+                    <a class="demo-tile__action" href="big-o/#binary-search">Open demo <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="demo-tile">
+                    <div class="demo-tile__topline">
+                        <span class="mono-label">Demo 03</span>
+                        <span class="status-pill status-pill--live">Live</span>
+                    </div>
+                    <div class="demo-tile__visual" aria-hidden="true">
+                        <div class="quiz-preview" data-quiz-preview>
+                            <div class="quiz-preview__snippet">
+                                <code><span class="tok-type">int</span> <span class="tok-op">x</span> <span class="tok-op">=</span> <span class="tok-fn">list</span><span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">];</span></code>
+                                <span class="quiz-preview__badge" data-quiz-badge>1 STEP ✓</span>
+                            </div>
+                            <div class="quiz-preview__pills">
+                                <div class="quiz-preview__pill" data-pill="O(1)">O(1)</div>
+                                <div class="quiz-preview__pill" data-pill="O(log n)">O(log n)</div>
+                                <div class="quiz-preview__pill" data-pill="O(n)">O(n)</div>
+                                <div class="quiz-preview__pill" data-pill="O(n²)">O(n²)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="demo-tile__title">Self-Test Quiz</h3>
+                    <p class="demo-tile__description">Four tiny Java snippets. Pick the complexity, get instant feedback
+                        and a plain-English explanation.</p>
+                    <a class="demo-tile__action" href="big-o/#quiz">Open demo <span aria-hidden="true">↗</span></a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="landing-section landing-section--grid" id="practice" aria-labelledby="practice-title">
+        <div class="container">
+            <div class="practice-layout">
+                <div class="practice-copy">
+                    <div class="section-heading-block">
+                        <div class="section-heading-block__eyebrow"><span>03 // Check yourself</span></div>
+                        <h2 class="section-heading-block__title" id="practice-title">Practice</h2>
+                    </div>
+                    <p>Questions come first and answers come after, like a real interview. Try the sample question here,
+                        then open the full Big O quiz for the rest.</p>
+                    <a class="text-link" href="big-o/#quiz">Open the full quiz <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="hardware-panel practice-quiz" data-practice-quiz>
+                    <div class="practice-deck" data-practice-deck>
+                        <div class="practice-deck__header">
+                            <span class="practice-deck__title">SAMPLE QUESTION // BIG O</span>
+                            <div class="practice-deck__nav">
+                                <div class="progress-dots" data-progress-dots></div>
+                                <span class="practice-deck__counter" data-practice-counter>01 / 04</span>
+                                <button class="practice-deck__btn" data-practice-prev disabled aria-label="Previous question">◀</button>
+                                <button class="practice-deck__btn" data-practice-next aria-label="Next question">▶</button>
+                            </div>
+                        </div>
+                        <div class="practice-deck__code-wrap">
+                            <div class="practice-deck__code-header">
+                                <span>Snippet.java</span>
+                                <span class="practice-deck__code-status" data-practice-code-status>PICK COMPLEXITY</span>
+                            </div>
+                            <pre class="practice-deck__code"><code data-practice-code></code></pre>
+                        </div>
+                        <div class="practice-deck__options" data-practice-options role="group" aria-label="Answer options"></div>
+                        <div class="practice-deck__feedback" data-practice-feedback aria-live="polite"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="landing-section" id="about" aria-labelledby="about-title">
+        <div class="container">
+            <div class="about-layout">
+                <div class="about-copy">
+                    <div class="section-heading-block">
+                        <div class="section-heading-block__eyebrow"><span>04 // About</span></div>
+                        <h2 class="section-heading-block__title" id="about-title">How every guide works</h2>
+                    </div>
+                    <p>Built while learning in public by Aethreya. New guides are added as I study each topic.</p>
+                </div>
+                <div class="how-grid">
+                    <article class="how-card">
+                        <h3 class="how-card__title">1. Tiny examples first</h3>
+                        <p class="how-card__description">You see the idea in a few lines of code before any theory.</p>
+                    </article>
+                    <article class="how-card">
+                        <h3 class="how-card__title">2. Play with it</h3>
+                        <p class="how-card__description">Sliders, steppers and quizzes let you see how things behave.</p>
+                    </article>
+                    <article class="how-card">
+                        <h3 class="how-card__title">3. Practice, then check</h3>
+                        <p class="how-card__description">Questions come first and answers come after, like a real interview.</p>
+                    </article>
+                </div>
+            </div>
         </div>
     </section>
 </main>
-<footer>
-    <div class="wrap">Built while learning in public by Aethreya. New guides are added as I study each topic.</div>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="site-footer__inner">
+            <p>Built while learning in public by Aethreya. New guides are added as I study each topic.</p>
+            <p class="site-footer__links">
+                <a href="big-o/">Big O guide</a>
+                <a href="#guides">Back to guides</a>
+            </p>
+        </div>
+    </div>
 </footer>
+
+<script type="module" src="home/home.js"></script>
+<script type="module" src="shared/js/node-mesh-bg.js"></script>
 </body>
 </html>

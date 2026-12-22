@@ -39,3 +39,6 @@ build/
 
 ### User-defined ###
 .idea/
+.repomixignore
+repomix.config.json
+code-context.md
