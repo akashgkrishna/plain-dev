@@ -1,0 +1,62 @@
+/* Landing practice section and sample-question card. */
+.practice-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    align-items: start;
+    gap: clamp(24px, 4vw, 52px);
+}
+
+.practice-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.practice-copy p {
+    max-width: 44ch;
+    color: var(--color-text-muted);
+}
+
+.practice-quiz__card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px;
+}
+
+.practice-quiz__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.practice-quiz__card .code-block {
+    display: flex;
+    align-items: center;
+    min-height: 84px;
+    margin: 0;
+    font-size: 15px;
+}
+
+.practice-quiz__card .quiz-options {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.practice-quiz__card .quiz-options .option-button {
+    width: 100%;
+    padding-inline: 6px;
+}
+
+.practice-quiz__card .quiz-feedback {
+    margin-top: 0;
+}
+
+@media (max-width: 900px) {
+    .practice-layout {
+        grid-template-columns: 1fr;
+    }
+}

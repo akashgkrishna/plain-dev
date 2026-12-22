@@ -1,0 +1,182 @@
+/* Landing interactive-demos tiles that deep-link into the Big O guide. */
+.demo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.demo-tile {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 196px;
+    padding: 22px 20px 20px;
+    border: 1px solid var(--glass-card-border);
+    border-radius: var(--radius-medium);
+    background: var(--glass-card-bg);
+    box-shadow: var(--glass-card-shadow);
+    backdrop-filter: var(--glass-card-blur);
+    -webkit-backdrop-filter: var(--glass-card-blur);
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                border-color 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                box-shadow 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Brighter Linear-style Smoked Glass cursor sheen */
+.demo-tile::before {
+    background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(255, 255, 255, 0.085),
+        rgba(45, 212, 160, 0.035) 40%,
+        transparent 68%
+    );
+}
+
+.demo-tile > * {
+    position: relative;
+    z-index: 1;
+}
+
+.demo-tile:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 20px 42px rgba(0, 0, 0, 0.48),
+        0 0 24px rgba(45, 212, 160, 0.08);
+}
+
+.demo-tile__topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.demo-tile__visual {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 132px;
+    margin: 6px 0;
+    padding: 12px 14px;
+    border: 1px solid var(--glass-card-border);
+    border-radius: 8px;
+    background: var(--glass-console-screen-bg);
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.demo-tile__visual > * {
+    width: 100%;
+}
+
+.demo-tile__visual svg {
+    width: 100%;
+    height: 32px;
+}
+
+/* Progressive slider track: color fills strictly up to the dot (--slider-pct) */
+.mini-slider {
+    --slider-pct: 33.3%;
+}
+
+.mini-slider::-webkit-slider-runnable-track {
+    height: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 99px;
+    background:
+        linear-gradient(
+            90deg,
+            transparent 0%,
+            transparent var(--slider-pct),
+            #161a22 var(--slider-pct),
+            #161a22 100%
+        ),
+        linear-gradient(90deg, #1f9f74 0%, #2dd4bf 32%, #f5c43d 66%, #f26d7d 100%);
+}
+
+.mini-slider::-moz-range-track {
+    height: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 99px;
+    background:
+        linear-gradient(
+            90deg,
+            transparent 0%,
+            transparent var(--slider-pct),
+            #161a22 var(--slider-pct),
+            #161a22 100%
+        ),
+        linear-gradient(90deg, #1f9f74 0%, #2dd4bf 32%, #f5c43d 66%, #f26d7d 100%);
+}
+
+.demo-tile__title {
+    margin-top: 2px;
+    font: 600 20px/1.25 var(--font-sans);
+    letter-spacing: -0.022em;
+    color: var(--color-text);
+}
+
+.demo-tile__description {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+}
+
+/* Highlighted Open Demo CTA pill */
+.demo-tile__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    margin-top: auto;
+    padding: 9px 14px;
+    border: 1px solid rgba(45, 212, 160, 0.4);
+    border-radius: 6px;
+    background: rgba(45, 212, 160, 0.1);
+    font: 600 11px/1.2 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #34D399;
+    transition: background-color 180ms ease,
+                border-color 180ms ease,
+                color 180ms ease,
+                box-shadow 180ms ease;
+}
+
+.demo-tile:hover .demo-tile__action {
+    transform: none;
+    border-color: rgba(45, 212, 160, 0.65);
+    background: rgba(45, 212, 160, 0.16);
+}
+
+.demo-tile__action:hover {
+    border-color: #34D399;
+    background: rgba(45, 212, 160, 0.24);
+    color: #F2F4F8;
+    box-shadow: 0 0 18px rgba(45, 212, 160, 0.22);
+}
+
+.demo-tile__action span {
+    display: inline-block;
+    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.demo-tile:hover .demo-tile__action span,
+.demo-tile__action:hover span {
+    transform: translate(3px, -2px);
+}
+
+@media (max-width: 900px) {
+    .demo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .demo-tile {
+        min-height: 0;
+    }
+}
