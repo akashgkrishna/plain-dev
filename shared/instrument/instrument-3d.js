@@ -12,6 +12,7 @@ import {
 const DEFAULT_ROT_X = 0.08;
 const DEFAULT_ROT_Y = -0.2;
 const MAX_PITCH = 1.25;
+const MOBILE_ORBIT_QUERY = '(hover: none), (pointer: coarse), (max-width: 860px)';
 
 const REGION_MAP = {
     slider: 'slider',
@@ -51,11 +52,13 @@ export function createInstrument3D(container, { onAction, onSliderValue, ariaLab
     hud.className = 'instrument-3d__hud';
     hud.innerHTML = `
         <span class="instrument-3d__hint" data-orbit-hint>↻ DRAG TO ROTATE 360°</span>
+        <button type="button" class="instrument-3d__lock" data-orbit-lock aria-pressed="false"></button>
         <button type="button" class="instrument-3d__reset" data-orbit-reset hidden>↺ RESET VIEW</button>
     `;
     root.appendChild(hud);
 
     const orbitHint = hud.querySelector('[data-orbit-hint]');
+    const lockOrbitBtn = hud.querySelector('[data-orbit-lock]');
     const resetViewBtn = hud.querySelector('[data-orbit-reset]');
 
     const a11yControls = document.createElement('div');
@@ -97,12 +100,18 @@ export function createInstrument3D(container, { onAction, onSliderValue, ariaLab
     const dragHit = new THREE.Vector3();
     const frontNormalCheck = new THREE.Vector3();
 
+    const mobileOrbitMq = typeof window.matchMedia === 'function'
+        ? window.matchMedia(MOBILE_ORBIT_QUERY)
+        : null;
+
     let latestState = null;
     let latestControls = null;
     let lastAnnouncement = '';
     let activeSpotlight = null;
     let isDraggingSlider = false;
     let isOrbiting = false;
+    let isOrbitLocked = false;
+    let hasManualLockToggle = false;
     let hasOrbitedOnce = false;
     let activePointerId = null;
     let lastDragX = 0;
@@ -120,6 +129,40 @@ export function createInstrument3D(container, { onAction, onSliderValue, ariaLab
     let velX = 0;
     let velY = 0;
     let targetDialRot = 0;
+
+    const getIdleCursor = () => (isOrbitLocked ? 'default' : 'grab');
+
+    const setOrbitLocked = (locked) => {
+        isOrbitLocked = Boolean(locked);
+        root.classList.toggle('is-orbit-locked', isOrbitLocked);
+        lockOrbitBtn.classList.toggle('is-locked', isOrbitLocked);
+        lockOrbitBtn.setAttribute('aria-pressed', String(isOrbitLocked));
+        lockOrbitBtn.setAttribute(
+            'aria-label',
+            isOrbitLocked
+                ? 'Unlock 360-degree rotation'
+                : 'Lock 360-degree rotation for easier scrolling'
+        );
+        lockOrbitBtn.textContent = isOrbitLocked ? '🔒 360° LOCKED' : '🔓 360° FREE';
+
+        if (isOrbitLocked) {
+            if (isOrbiting && activePointerId !== null) {
+                canvas.releasePointerCapture?.(activePointerId);
+                activePointerId = null;
+            }
+            isOrbiting = false;
+            velX = 0;
+            velY = 0;
+        }
+
+        if (!isDraggingSlider && !hoveredSlider && !hoveredAction) {
+            canvas.style.cursor = getIdleCursor();
+        }
+    };
+
+    const onMobileQueryChange = (event) => {
+        if (!hasManualLockToggle) setOrbitLocked(event.matches);
+    };
 
     const isFrontFacing = () => {
         frontNormalCheck.set(0, 0, 1).applyQuaternion(hw.slabGroup.quaternion);
@@ -252,7 +295,7 @@ export function createInstrument3D(container, { onAction, onSliderValue, ariaLab
             hw.knobMat.emissiveIntensity = hoveredSlider ? 0.28 : 0;
         }
 
-        canvas.style.cursor = nextSliderHover ? 'ew-resize' : (nextAction ? 'pointer' : 'grab');
+        canvas.style.cursor = nextSliderHover ? 'ew-resize' : (nextAction ? 'pointer' : getIdleCursor());
     }
 
     function onCanvasPointerDown(event) {
@@ -282,6 +325,8 @@ export function createInstrument3D(container, { onAction, onSliderValue, ariaLab
             }
         }
 
+        if (isOrbitLocked) return;
+
         event.stopPropagation();
         clearHoverStates();
         isOrbiting = true;
@@ -299,30 +344,37 @@ export function createInstrument3D(container, { onAction, onSliderValue, ariaLab
             isDraggingSlider = false;
             activePointerId = null;
             canvas.releasePointerCapture?.(event.pointerId);
-            canvas.style.cursor = hoveredSlider ? 'ew-resize' : 'grab';
+            canvas.style.cursor = hoveredSlider ? 'ew-resize' : getIdleCursor();
         }
         if (isOrbiting && event.pointerId === activePointerId) {
             isOrbiting = false;
             activePointerId = null;
             canvas.releasePointerCapture?.(event.pointerId);
-            canvas.style.cursor = 'grab';
+            canvas.style.cursor = getIdleCursor();
         }
     }
 
     function onCanvasPointerLeave() {
         if (!isOrbiting && !isDraggingSlider) {
             clearHoverStates();
-            canvas.style.cursor = 'grab';
+            canvas.style.cursor = getIdleCursor();
         }
     }
 
-    canvas.style.cursor = 'grab';
+    setOrbitLocked(Boolean(mobileOrbitMq?.matches));
+    mobileOrbitMq?.addEventListener?.('change', onMobileQueryChange);
+
     canvas.addEventListener('pointermove', onCanvasPointerMove);
     canvas.addEventListener('pointerdown', onCanvasPointerDown);
     canvas.addEventListener('dblclick', resetView);
     canvas.addEventListener('pointerleave', onCanvasPointerLeave);
     window.addEventListener('pointerup', onPointerEnd);
     window.addEventListener('pointercancel', onPointerEnd);
+    lockOrbitBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        hasManualLockToggle = true;
+        setOrbitLocked(!isOrbitLocked);
+    });
     resetViewBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         resetView();
@@ -461,6 +513,7 @@ export function createInstrument3D(container, { onAction, onSliderValue, ariaLab
         if (rafId !== null) cancelAnimationFrame(rafId);
         resizeObserver.disconnect();
         intersectionObserver.disconnect();
+        mobileOrbitMq?.removeEventListener?.('change', onMobileQueryChange);
         canvas.removeEventListener('pointermove', onCanvasPointerMove);
         canvas.removeEventListener('pointerdown', onCanvasPointerDown);
         canvas.removeEventListener('dblclick', resetView);
