@@ -26,6 +26,10 @@
     -webkit-user-select: none;
 }
 
+.instrument-3d.is-orbit-locked .instrument-3d__canvas {
+    touch-action: pan-y;
+}
+
 .instrument-3d__hud {
     position: absolute;
     left: 50%;
@@ -56,6 +60,40 @@
     opacity: 0.42;
 }
 
+.instrument-3d__lock {
+    display: none;
+    pointer-events: auto;
+    padding: 4px 10px;
+    border: 1px solid rgba(45, 212, 160, 0.45);
+    border-radius: 999px;
+    background: rgba(14, 24, 24, 0.84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font: 600 9.5px/1.2 var(--font-mono);
+    letter-spacing: 0.08em;
+    color: #2DD4A0;
+    white-space: nowrap;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.instrument-3d__lock.is-locked {
+    border-color: rgba(245, 196, 61, 0.45);
+    background: rgba(24, 20, 12, 0.86);
+    color: #F5C43D;
+}
+
+.instrument-3d__lock:hover {
+    border-color: #2DD4A0;
+    background: rgba(45, 212, 160, 0.2);
+    color: #F2F4F8;
+}
+
+.instrument-3d__lock.is-locked:hover {
+    border-color: #F5C43D;
+    background: rgba(245, 196, 61, 0.2);
+    color: #F2F4F8;
+}
+
 .instrument-3d__reset {
     pointer-events: auto;
     padding: 4px 10px;
@@ -79,6 +117,22 @@
 
 .instrument-3d__reset[hidden] {
     display: none;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 860px) {
+    .instrument-3d__hint {
+        display: none;
+    }
+
+    .instrument-3d__lock {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 12px;
+    }
+
+    .instrument-3d__reset {
+        padding: 6px 12px;
+    }
 }
 
 @media (max-width: 480px) {
