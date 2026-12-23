@@ -10,7 +10,7 @@ import {
 import { readGuideCatalog } from './guides/guide-catalog.js';
 import { initHero } from './hero/hero.js';
 import { initDemoInteractions } from './demos/demo-interactions.js';
-import { initPracticeDeck } from '../big-o/quiz/quiz.js';
+import { initPracticeDeck } from './practice/practice.js';
 
 initSiteNavigation();
 
