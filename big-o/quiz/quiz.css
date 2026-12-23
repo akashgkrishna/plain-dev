@@ -1,4 +1,4 @@
-/* Big O self-test quiz: balanced 2x2 cards and live solved-progress badge. */
+/* Big O self-test quiz: balanced 2x2 cards, header progress bar, and live status badges. */
 .quiz-section__header {
     display: flex;
     align-items: flex-end;
@@ -12,6 +12,14 @@
     margin-bottom: 0;
 }
 
+.quiz-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.quiz-progress__badge,
 .quiz-score-badge {
     padding: 6px 13px;
     border: 1px solid var(--color-border-strong);
@@ -24,10 +32,29 @@
     transition: border-color 250ms ease, background-color 250ms ease, color 250ms ease;
 }
 
+.quiz-progress__badge.complete,
 .quiz-score-badge.is-complete {
     border-color: var(--color-accent-green);
     background: rgba(45, 212, 160, 0.14);
     color: var(--color-accent-green);
+}
+
+.quiz-progress__track {
+    width: 110px;
+    height: 6px;
+    border: 1px solid #22272e;
+    border-radius: 99px;
+    background: #0b0d10;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+}
+
+.quiz-progress__fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #1f9f74, #2DD4A0);
+    transition: width 300ms ease;
 }
 
 .quiz-grid {
@@ -38,10 +65,39 @@
 }
 
 .quiz-card {
+    --mx: 50%;
+    --my: 50%;
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     gap: 12px;
     padding: 20px;
+}
+
+.quiz-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(300px circle at var(--mx) var(--my), rgba(45, 212, 160, 0.07), transparent 60%);
+    opacity: 0;
+    transition: opacity 200ms ease;
+    z-index: 0;
+}
+
+.quiz-card:hover::before {
+    opacity: 1;
+}
+
+.quiz-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.quiz-card.solved {
+    box-shadow: inset 0 2px 0 rgba(45, 212, 160, 0.45), var(--glass-card-shadow);
 }
 
 .quiz-card__header {
@@ -51,11 +107,22 @@
     gap: 10px;
 }
 
-.quiz-card__hint {
-    font: 500 10px/1.4 var(--font-mono);
-    letter-spacing: 0.1em;
+.quiz-card__status {
+    padding: 3px 8px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font: 500 9px/1.3 var(--font-mono);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-text-dim);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--color-text-muted);
+    transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.quiz-card__status.solved {
+    background: rgba(45, 212, 160, 0.14);
+    border-color: rgba(45, 212, 160, 0.35);
+    color: #2DD4A0;
 }
 
 .quiz-card .code-block {
@@ -74,5 +141,11 @@
 @media (max-width: 760px) {
     .quiz-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quiz-progress__fill {
+        transition: none;
     }
 }
