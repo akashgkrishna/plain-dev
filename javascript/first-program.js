@@ -3,7 +3,6 @@ import { initSiteNavigation } from '../shared/navigation/site-navigation.js';
 import { initJsSidebar } from './sidebar/js-sidebar.js';
 
 const sidebar = initJsSidebar();
-const { togglePin, closeMobileDrawer } = sidebar;
 
 initSiteNavigation();
 
@@ -22,14 +21,7 @@ guidesModal.addEventListener("click", (e) => { if (e.target === guidesModal) clo
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
-    closeMobileDrawer();
     closeGuidesModal();
-    return;
-  }
-  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") return;
-  if (e.key === "[" && window.innerWidth > 960) {
-    e.preventDefault();
-    togglePin();
   }
 });
 

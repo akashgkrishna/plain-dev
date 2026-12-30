@@ -33,13 +33,9 @@ export function initJsSidebar({ activeId = '01' } = {}) {
         const isLive = topic.status === 'live';
         return `
             <button type="button" class="sb-item${isLive ? ' is-active' : ''}" data-topic="${topic.id}">
-                <span class="sb-idx">${topic.id}</span>
+                <span class="sb-idx">${Number(topic.id)}</span>
                 <span class="sb-content">
-                    <span class="sb-text">
-                        <span class="sb-title">${escapeHtml(topic.title)}</span>
-                        <span class="sb-subtag${isLive ? ' sb-subtag--live' : ''}">${isLive ? 'LIVE' : 'UP NEXT'}</span>
-                    </span>
-                    <span class="sb-dot" aria-hidden="true"></span>
+                    <span class="sb-title">${escapeHtml(topic.title)}</span>
                 </span>
             </button>
         `;
@@ -52,7 +48,6 @@ export function initJsSidebar({ activeId = '01' } = {}) {
             </div>
             <div class="sb-head__expanded">
                 <span class="sb-head__title">JAVASCRIPT // TOPICS</span>
-                <button type="button" class="sb-pin-btn" id="sbPinBtn" title="Pin sidebar ([)">PIN</button>
                 <button type="button" class="sb-mobile-close" id="sbMobileClose" aria-label="Close topics">CLOSE ✕</button>
             </div>
         </div>
@@ -61,17 +56,16 @@ export function initJsSidebar({ activeId = '01' } = {}) {
 
         <div class="sb-footer">
             <div class="sb-footer__rail">
-                <span class="sb-ring" id="sbQuizRing">0/4</span>
+                <span class="sb-ring" id="sbQuizRing">0/${JS_TOPICS.length}</span>
             </div>
             <div class="sb-footer__expanded">
                 <div class="sb-footer__row">
-                    <span>01 QUICK CHECK</span>
-                    <span id="sbQuizCount" style="color:var(--color-accent-green);">0 / 4 SOLVED</span>
+                    <span>QUICK CHECK</span>
+                    <span id="sbQuizCount">0 OF ${JS_TOPICS.length} SOLVED</span>
                 </div>
                 <div class="sb-track" aria-hidden="true">
                     <div class="sb-fill" id="sbQuizFill"></div>
                 </div>
-                <span class="sb-hint">PRESS [ TO PIN</span>
             </div>
         </div>
     `;
@@ -80,7 +74,6 @@ export function initJsSidebar({ activeId = '01' } = {}) {
     header.after(mobileBar, backdrop, aside);
 
     const pdSidebar = document.getElementById('pdSidebar');
-    const sbPinBtn = document.getElementById('sbPinBtn');
     const sbNav = document.getElementById('sbNav');
     const mobileTopicBtn = document.getElementById('mobileTopicBtn');
     const mobileTopicLabel = document.getElementById('mobileTopicLabel');
@@ -91,13 +84,18 @@ export function initJsSidebar({ activeId = '01' } = {}) {
     const sbQuizRing = document.getElementById('sbQuizRing');
     const sbQuizCount = document.getElementById('sbQuizCount');
     const sbQuizFill = document.getElementById('sbQuizFill');
-    let isPinned = false;
 
-    function togglePin() {
-        if (window.innerWidth <= 960) return;
-        isPinned = !isPinned;
-        pdSidebar.classList.toggle('is-pinned', isPinned);
-        sbPinBtn.textContent = isPinned ? 'PINNED' : 'PIN';
+    const isMobile = () => window.innerWidth <= 960;
+
+    function openDesktopSidebar() {
+        if (!isMobile()) pdSidebar.classList.add('is-open');
+    }
+
+    function closeDesktopSidebar({ blur = false } = {}) {
+        pdSidebar.classList.remove('is-open');
+        if (blur && pdSidebar.contains(document.activeElement)) {
+            document.activeElement.blur();
+        }
     }
 
     function openMobileDrawer() {
@@ -150,23 +148,59 @@ export function initJsSidebar({ activeId = '01' } = {}) {
         if (btn) selectTopic(btn.dataset.topic);
     });
 
-    sbPinBtn.addEventListener('click', togglePin);
+    pdSidebar.addEventListener('pointerdown', () => {
+        openDesktopSidebar();
+    });
+
+    pdSidebar.addEventListener('pointerleave', (e) => {
+        if (isMobile()) return;
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        closeDesktopSidebar();
+        if (pdSidebar.contains(document.activeElement) && !document.activeElement.matches(':focus-visible')) {
+            document.activeElement.blur();
+        }
+    });
+
+    pdSidebar.addEventListener('focusout', (e) => {
+        if (pdSidebar.contains(e.relatedTarget)) return;
+        pdSidebar.classList.remove('is-open');
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+        if (pdSidebar.contains(e.target) || mobileTopicBtn.contains(e.target)) return;
+        closeDesktopSidebar({ blur: true });
+        if (pdSidebar.classList.contains('is-mobile-open')) closeMobileDrawer();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        closeDesktopSidebar({ blur: true });
+        closeMobileDrawer();
+    });
+
     mobileTopicBtn.addEventListener('click', () => {
         pdSidebar.classList.contains('is-mobile-open') ? closeMobileDrawer() : openMobileDrawer();
     });
     document.getElementById('sbMobileClose').addEventListener('click', closeMobileDrawer);
     drawerBackdrop.addEventListener('click', closeMobileDrawer);
 
+    window.addEventListener('resize', () => {
+        if (isMobile()) {
+            pdSidebar.classList.remove('is-open');
+        } else {
+            closeMobileDrawer();
+        }
+    });
+
     function updateProgress(solved, total) {
         const pct = `${total ? (solved / total) * 100 : 0}%`;
         sbQuizRing.textContent = `${solved}/${total}`;
-        sbQuizCount.textContent = `${solved} / ${total} SOLVED`;
+        sbQuizCount.textContent = `${solved} OF ${total} SOLVED`;
         sbQuizFill.style.width = pct;
     }
 
     return {
         updateProgress,
-        togglePin,
         closeMobileDrawer,
         selectTopic
     };
