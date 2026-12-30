@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>plain-dev — JavaScript: Your First Program</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="../shared/assets/brand/icon2.png">
+    <link rel="stylesheet" href="../shared/styles/tokens.css">
+    <link rel="stylesheet" href="../shared/styles/base.css">
+    <link rel="stylesheet" href="../shared/styles/components.css">
+    <link rel="stylesheet" href="../shared/navigation/site-navigation.css">
+    <link rel="stylesheet" href="../shared/footer/site-footer.css">
+    <link rel="stylesheet" href="./javascript.css">
+    <link rel="stylesheet" href="./sidebar/js-sidebar.css">
+</head>
+<body data-nav-section="guides">
+  <!-- Animated Constellation / Node Mesh Background -->
+  <canvas id="node-mesh-bg" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Shared plain-dev Sticky Header -->
+  <header class="site-header" data-site-header>
+      <div class="site-header__inner">
+          <a class="site-brand" href="../" aria-label="Plain Dev by Aethreya home">
+              <svg class="site-brand__mark" viewBox="4 2 98 78" fill="none" xmlns="http://www.w3.org/2000/svg"
+                   aria-hidden="true">
+                  <path d="M34 22L12 46L34 70" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"
+                        stroke-linejoin="round"/>
+                  <path d="M33 47L46 60L74 26" stroke="#38BDF8" stroke-width="11" stroke-linecap="round"
+                        stroke-linejoin="round"/>
+                  <path d="M78 36L90 48L68 70" stroke="#4ADE80" stroke-width="11" stroke-linecap="round"
+                        stroke-linejoin="round"/>
+                  <path d="M78 15V7" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M86 18L92 12" stroke="#4ADE80" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M90 26H98" stroke="#4ADE80" stroke-width="4.5" stroke-linecap="round"/>
+              </svg>
+              <span class="site-brand__text">
+                  <span class="site-brand__name">plain-dev</span>
+                  <span class="site-brand__byline">By Aethreya</span>
+              </span>
+          </a>
+          <button class="site-nav-toggle" type="button" data-nav-toggle aria-expanded="false"
+                  aria-controls="primary-navigation" aria-label="Open navigation menu">
+              <span class="site-nav-toggle__bars" aria-hidden="true"></span>
+              <span>Menu</span>
+          </button>
+          <nav class="primary-nav" id="primary-navigation" aria-label="Primary">
+              <ul class="primary-nav__list">
+                  <li class="primary-nav__item"><a class="primary-nav__link" href="../#guides" data-section-link="guides">Guides</a></li>
+                  <li class="primary-nav__item"><a class="primary-nav__link" href="../#interactive-demos" data-section-link="interactive-demos">Interactive Demos</a></li>
+                  <li class="primary-nav__item"><a class="primary-nav__link" href="../#practice" data-section-link="practice">Practice</a></li>
+                  <li class="primary-nav__item"><a class="primary-nav__link" href="../#about" data-section-link="about">About</a></li>
+                  <li class="primary-nav__item primary-nav__mobile-cta">
+                      <a class="button button--primary" href="../#guides"><span class="button__arrow" aria-hidden="true">←</span> All guides</a>
+                  </li>
+              </ul>
+          </nav>
+          <a class="button button--outline site-header__cta" href="../#guides"><span class="button__arrow" aria-hidden="true">←</span> All guides</a>
+      </div>
+  </header>
+
+  <!-- Main Workspace (68px left clearance on desktop so hover drawer floats cleanly) -->
+  <div class="workspace">
+    <!-- LESSON 01 VIEW -->
+    <div id="lesson01View">
+      <!-- Guide Hero -->
+      <section class="guide-hero">
+        <div class="container--guide guide-hero__grid">
+          <div>
+            <div class="guide-hero__eyebrow">
+              <span class="index-bracket" aria-hidden="true">GUIDE 02</span>
+              <span class="eyebrow" style="margin-bottom:0;">INTERACTIVE JAVASCRIPT GUIDE</span>
+            </div>
+            <h1>Write and run your <span class="hero-accent">first</span> JavaScript program.</h1>
+            <p class="guide-hero__sub">
+              No setup, no boilerplate, no <code class="inline-code">main()</code> method. Type a line, press Run, and watch JavaScript print right away.
+            </p>
+            <div class="hero-links">
+              <a href="#top-to-bottom" class="text-link">JUMP TO STEPPER ↓</a>
+              <a href="#test-yourself" class="text-link" style="color:var(--color-accent-yellow);border-color:rgba(245,196,61,0.4);">SKIP TO QUIZ ↓</a>
+            </div>
+          </div>
+
+          <!-- Smoked-Glass Hardware Mini JS Console -->
+          <div class="console-panel" id="miniConsole">
+            <div class="console-topline">
+              <span>LIVE CONSOLE // FIRST-PROGRAM.JS</span>
+              <div class="preset-group" id="presetGroup">
+                <button type="button" class="preset-btn is-active" data-preset="greeting">Greeting</button>
+                <button type="button" class="preset-btn" data-preset="math">Quick Math</button>
+                <button type="button" class="preset-btn" data-preset="multi">Multi-Line</button>
+              </div>
+            </div>
+
+            <div class="editor-box">
+              <div class="editor-gutter" id="editorGutter" aria-hidden="true">1&#10;2&#10;3</div>
+              <textarea id="sandboxEditor" class="editor-input" spellcheck="false" aria-label="JavaScript code editor"></textarea>
+            </div>
+
+            <div class="console-bar">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="hw-btn hw-btn--primary is-hint" id="btnRun">RUN ▶</button>
+                <button type="button" class="hw-btn" id="btnReset">RESET</button>
+              </div>
+              <span class="console-hint">Cmd/Ctrl + Enter</span>
+            </div>
+
+            <div class="terminal-box">
+              <div class="terminal-head">
+                <span>OUTPUT</span>
+                <span class="term-badge" id="termBadge">READY</span>
+              </div>
+              <div class="terminal-body" id="termBody" aria-live="polite"><span style="color:var(--color-text-dim);font-style:italic;">Press Run to see output here.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Guide Sections -->
+      <main class="container--guide" id="main-content">
+        <!-- 01 // ANATOMY OF ONE LINE -->
+        <section class="guide-section" id="anatomy">
+          <span class="eyebrow">01 // ANATOMY OF ONE LINE</span>
+          <h2 class="section-title">What every piece of one line means</h2>
+          <p class="section-intro">Click any piece of this statement to see its exact job in plain English.</p>
+
+          <div class="hardware-panel token-box">
+            <div class="token-strip" id="tokenStrip" role="group" aria-label="Clickable tokens">
+              <button type="button" class="tok-chip tok-cyan is-active" data-tok="console">console</button>
+              <button type="button" class="tok-chip tok-muted" data-tok="dot">.</button>
+              <button type="button" class="tok-chip tok-blue" data-tok="log">log</button>
+              <button type="button" class="tok-chip tok-yellow" data-tok="lparen">(</button>
+              <button type="button" class="tok-chip tok-green" data-tok="str">"Hello, plain-dev!"</button>
+              <button type="button" class="tok-chip tok-yellow" data-tok="rparen">)</button>
+              <button type="button" class="tok-chip tok-muted" data-tok="semi">;</button>
+            </div>
+
+            <div class="token-readout" aria-live="polite">
+              <div class="token-readout__head">
+                <strong style="font-family:var(--font-mono);" id="tokName">console</strong>
+                <span class="token-role" id="tokRole">BUILT-IN OBJECT</span>
+              </div>
+              <p style="font-size:0.93rem;color:var(--color-text-muted);" id="tokDesc"></p>
+              <p class="token-tip" id="tokTip"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 // WHERE DOES IT RUN? -->
+        <section class="guide-section" id="where-it-runs">
+          <span class="eyebrow">02 // WHERE DOES IT RUN?</span>
+          <h2 class="section-title">Two places you can run JavaScript today</h2>
+          <p class="section-intro">You already have a JavaScript engine on your machine — inside your browser or via Node.js in your terminal.</p>
+
+          <div class="hardware-panel env-panel">
+            <div class="seg-tabs" role="tablist">
+              <button type="button" class="seg-tab is-active" data-env="browser" role="tab" aria-selected="true">Browser Console (Zero Setup)</button>
+              <button type="button" class="seg-tab" data-env="node" role="tab" aria-selected="false">Node.js (Terminal)</button>
+            </div>
+            <div class="env-grid" id="envGrid"></div>
+          </div>
+        </section>
+
+        <!-- 03 // TOP-TO-BOTTOM ORDER -->
+        <section class="guide-section" id="top-to-bottom">
+          <span class="eyebrow">03 // TOP-TO-BOTTOM ORDER</span>
+          <h2 class="section-title">JavaScript runs one line at a time — and skips comments</h2>
+          <p class="section-intro">
+            Step through this 4-line script. Toggle <code class="inline-code">//</code> on Line 2 to watch the engine skip or run it live.
+          </p>
+
+          <div class="hardware-panel stepper-panel">
+            <div class="stepper-grid">
+              <div class="stepper-code" id="stepperCode"></div>
+              <div class="terminal-box" style="min-height:150px;">
+                <div class="terminal-head">
+                  <span>CONSOLE OUTPUT</span>
+                  <span class="term-badge" id="stepperBadge">READY</span>
+                </div>
+                <div class="terminal-body" id="stepperOut" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="stepper-controls">
+              <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                <button type="button" class="hw-btn" id="stepPrev" disabled>◀ PREV</button>
+                <button type="button" class="hw-btn hw-btn--mint" id="stepNext">NEXT STEP ▶</button>
+                <button type="button" class="hw-btn" id="stepReset">RESET</button>
+                <button type="button" class="hw-btn" id="toggleCommentBtn" style="border-color:rgba(245,196,61,0.45);color:var(--color-accent-yellow);">TOGGLE // ON LINE 2</button>
+              </div>
+              <div class="stepper-caption" id="stepperCaption" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 // BREAK IT & FIX IT -->
+        <section class="guide-section" id="break-it">
+          <span class="eyebrow">04 // BREAK IT &amp; FIX IT</span>
+          <h2 class="section-title">Three beginner errors — break them on purpose</h2>
+          <p class="section-intro">See the exact error message first, then fix each snippet in place.</p>
+
+          <div class="error-grid" id="errorGrid"></div>
+        </section>
+
+        <!-- 05 // TEST YOURSELF (QUICK CHECK QUIZ) -->
+        <section class="guide-section" id="test-yourself">
+          <div class="quiz-header">
+            <div>
+              <span class="eyebrow">05 // CHECK YOURSELF</span>
+              <h2 class="section-title" style="margin-bottom:0;">Test yourself</h2>
+            </div>
+            <div class="quiz-progress">
+              <span class="quiz-badge" id="quizBadge" aria-live="polite">0 / 4 SOLVED</span>
+              <div class="quiz-track" aria-hidden="true">
+                <div class="quiz-fill" id="quizFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-grid" id="quizGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- TOPIC PREVIEW VIEW (Topics 02–05) -->
+    <main class="container--guide hidden" id="topicPreviewView">
+      <div class="hardware-panel preview-panel" id="topicPreviewCard"></div>
+    </main>
+
+    <!-- Shared plain-dev Footer -->
+    <footer class="site-footer" id="site-footer">
+      <div class="container--guide site-footer__inner">
+        <p>Built while learning in public by Aethreya. New guides are added as I study each topic.</p>
+        <div class="site-footer__links">
+          <a href="../#guides">All guides</a>
+          <a href="#main-content">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Original plain-dev "ALL GUIDES" Library Modal -->
+  <div class="modal-backdrop" id="guidesModal" role="dialog" aria-modal="true" aria-labelledby="libraryTitle">
+    <div class="library-modal">
+      <div class="library-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:4px;">01 // LIBRARY</span>
+          <h2 id="libraryTitle" class="section-title" style="margin-bottom:0;">Guides</h2>
+        </div>
+        <div class="library-head__right">
+          <span class="library-count-pill"><span style="color:var(--color-accent-green);">●</span> 8 GUIDES // 2 LIVE</span>
+          <button type="button" class="library-close" id="closeGuidesModal">ESC / ✕</button>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <!-- Card 01: Big O (span 2, LIVE) -->
+        <div class="guide-card guide-card--live" style="--guide-accent: var(--color-accent-green);" data-close-modal>
+          <div class="guide-card__top">
+            <span class="status-pill status-pill--live">LIVE</span>
+            <span class="guide-card__num">01</span>
+          </div>
+          <div class="guide-card__body">
+            <h3 class="guide-card__title">Big O Notation Without the Math</h3>
+            <p class="guide-card__desc">Time and space complexity with a live slider, a binary search stepper and a quiz.</p>
+            <div class="guide-card__tags">
+              <span class="guide-tag">SLIDER</span>
+              <span class="guide-tag">STEPPER</span>
+              <span class="guide-tag">QUIZ</span>
+            </div>
+          </div>
+          <div class="guide-card__visual" aria-hidden="true">
+            <svg viewBox="0 0 220 76">
+              <path d="M18 12V64H208" fill="none" stroke="#4d5865" stroke-width="1.2"/>
+              <path d="M18 54L208 16" fill="none" stroke="#7b8490" stroke-width="1.3" stroke-dasharray="4 5"/>
+              <path d="M18 53C64 33 124 25 208 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="144" cy="28.5" r="4" fill="currentColor"/>
+            </svg>
+          </div>
+          <p class="guide-card__meta">JAVA · ALGORITHMS · INTERACTIVE</p>
+        </div>
+
+        <!-- Card 02: JavaScript From Zero (span 2, LIVE + CURRENT GUIDE) -->
+        <div class="guide-card guide-card--live" style="--guide-accent: var(--color-accent-yellow);" data-close-modal>
+          <div class="guide-card__top">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="status-pill status-pill--live">LIVE</span>
+              <span class="status-pill status-pill--cyan">CURRENT GUIDE</span>
+            </div>
+            <span class="guide-card__num">02</span>
+          </div>
+          <div class="guide-card__body">
+            <h3 class="guide-card__title">JavaScript From Zero</h3>
+            <p class="guide-card__desc">Write your first program, variables, functions, and see how the JS engine runs.</p>
+            <div class="guide-card__tags">
+              <span class="guide-tag">CONSOLE</span>
+              <span class="guide-tag">STEPPER</span>
+              <span class="guide-tag">QUIZ</span>
+            </div>
+          </div>
+          <div class="guide-card__visual" aria-hidden="true">
+            <svg viewBox="0 0 220 76">
+              <rect x="16" y="14" width="64" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M24 26H64M24 36H56M24 46H68" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.7"/>
+              <path d="M88 38H116" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M111 33L116 38L111 43" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="124" y="14" width="80" height="20" rx="4" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.3"/>
+              <rect x="124" y="42" width="80" height="20" rx="4" fill="none" stroke="#4d5865" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <p class="guide-card__meta">JAVASCRIPT · FUNDAMENTALS · INTERACTIVE</p>
+        </div>
+
+        <!-- Cards 03–08: Coming Soon -->
+        <div class="guide-card" style="--guide-accent: var(--color-accent-blue);">
+          <div class="guide-card__top">
+            <span class="status-pill status-pill--soon">COMING SOON</span>
+            <span class="guide-card__num">03</span>
+          </div>
+          <div class="guide-card__body">
+            <h3 class="guide-card__title">Selenium WebDriver Essentials</h3>
+            <p class="guide-card__desc">Locators, waits and the Page Object Model, step by step.</p>
+            <div class="guide-card__tags"><span class="guide-tag">LOCATORS</span><span class="guide-tag">WAITS</span><span class="guide-tag">POM</span></div>
+          </div>
+          <div class="guide-card__visual" aria-hidden="true">
+            <svg viewBox="0 0 220 76"><rect x="24" y="12" width="172" height="52" rx="6" fill="none" stroke="#4d5865" stroke-width="1.2"/><path d="M24 25H196" stroke="#4d5865" stroke-width="1.2"/><rect x="64" y="36" width="64" height="18" rx="4" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.3"/></svg>
+          </div>
+          <p class="guide-card__meta">JAVA · BROWSER AUTOMATION</p>
+        </div>
+
+        <div class="guide-card" style="--guide-accent: var(--color-accent-cyan);">
+          <div class="guide-card__top">
+            <span class="status-pill status-pill--soon">COMING SOON</span>
+            <span class="guide-card__num">04</span>
+          </div>
+          <div class="guide-card__body">
+            <h3 class="guide-card__title">REST Assured for Beginners</h3>
+            <p class="guide-card__desc">Write your first API tests in Java: GET, POST, assertions and chaining.</p>
+            <div class="guide-card__tags"><span class="guide-tag">GET</span><span class="guide-tag">POST</span><span class="guide-tag">CHECKS</span></div>
+          </div>
+          <div class="guide-card__visual" aria-hidden="true">
+            <svg viewBox="0 0 220 76"><rect x="18" y="18" width="56" height="40" rx="5" fill="none" stroke="#4d5865" stroke-width="1.2"/><path d="M82 38H118" stroke="currentColor" stroke-width="1.5"/><rect x="126" y="16" width="76" height="44" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          </div>
+          <p class="guide-card__meta">JAVA · API TESTING</p>
+        </div>
+
+        <div class="guide-card" style="--guide-accent: var(--color-accent-yellow);">
+          <div class="guide-card__top">
+            <span class="status-pill status-pill--soon">COMING SOON</span>
+            <span class="guide-card__num">05</span>
+          </div>
+          <div class="guide-card__body">
+            <h3 class="guide-card__title">Java Collections Made Simple</h3>
+            <p class="guide-card__desc">ArrayList, HashMap and HashSet, and when to use each.</p>
+            <div class="guide-card__tags"><span class="guide-tag">LIST</span><span class="guide-tag">MAP</span><span class="guide-tag">SET</span></div>
+          </div>
+          <div class="guide-card__visual" aria-hidden="true">
+            <svg viewBox="0 0 220 76"><rect x="20" y="16" width="48" height="44" rx="4" fill="none" stroke="#4d5865" stroke-width="1.2"/><rect x="86" y="16" width="50" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="176" cy="38" r="14" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          </div>
+          <p class="guide-card__meta">JAVA · DATA STRUCTURES</p>
+        </div>
+
+        <div class="guide-card" style="--guide-accent: var(--color-accent-rose);">
+          <div class="guide-card__top">
+            <span class="status-pill status-pill--soon">COMING SOON</span>
+            <span class="guide-card__num">06</span>
+          </div>
+          <div class="guide-card__body">
+            <h3 class="guide-card__title">SQL for Testers</h3>
+            <p class="guide-card__desc">Joins, group by and window functions with tiny tables.</p>
+            <div class="guide-card__tags"><span class="guide-tag">JOINS</span><span class="guide-tag">GROUP BY</span><span class="guide-tag">WINDOWS</span></div>
+          </div>
+          <div class="guide-card__visual" aria-hidden="true">
+            <svg viewBox="0 0 220 76"><rect x="18" y="14" width="76" height="48" rx="4" fill="none" stroke="#4d5865" stroke-width="1.2"/><rect x="126" y="14" width="76" height="48" rx="4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M94 38H126" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 4"/></svg>
+          </div>
+          <p class="guide-card__meta">SQL · DATABASES</p>
+        </div>
+
+        <div class="guide-card" style="--guide-accent: var(--color-accent-green);">
+          <div class="guide-card__top">
+            <span class="status-pill status-pill--soon">COMING SOON</span>
+            <span class="guide-card__num">07</span>
+          </div>
+          <div class="guide-card__body">
+            <h3 class="guide-card__title">Test Framework Design</h3>
+            <p class="guide-card__desc">Build a clean, scalable automation framework.</p>
+            <div class="guide-card__tags"><span class="guide-tag">PATTERNS</span><span class="guide-tag">STRUCTURE</span><span class="guide-tag">SCALE</span></div>
+          </div>
+          <div class="guide-card__visual" aria-hidden="true">
+            <svg viewBox="0 0 220 76"><rect x="22" y="16" width="48" height="18" rx="3" fill="none" stroke="#4d5865" stroke-width="1.2"/><rect x="86" y="16" width="48" height="18" rx="3" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.3"/><rect x="150" y="16" width="48" height="18" rx="3" fill="none" stroke="#4d5865" stroke-width="1.2"/><rect x="86" y="44" width="48" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </div>
+          <p class="guide-card__meta">JAVA · ARCHITECTURE</p>
+        </div>
+
+        <div class="guide-card" style="--guide-accent: var(--color-accent-blue);">
+          <div class="guide-card__top">
+            <span class="status-pill status-pill--soon">COMING SOON</span>
+            <span class="guide-card__num">08</span>
+          </div>
+          <div class="guide-card__body">
+            <h3 class="guide-card__title">CI/CD for Test Automation</h3>
+            <p class="guide-card__desc">Run your tests on every push with GitHub Actions.</p>
+            <div class="guide-card__tags"><span class="guide-tag">PIPELINE</span><span class="guide-tag">ACTIONS</span><span class="guide-tag">TESTS</span></div>
+          </div>
+          <div class="guide-card__visual" aria-hidden="true">
+            <svg viewBox="0 0 220 76"><circle cx="34" cy="38" r="7" fill="none" stroke="#4d5865" stroke-width="1.3"/><circle cx="110" cy="38" r="7" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.4"/><circle cx="186" cy="38" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M41 38H103M117 38H179" stroke="#65707d" stroke-width="1.2" stroke-dasharray="4 4"/></svg>
+          </div>
+          <p class="guide-card__meta">DEVOPS · AUTOMATION</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script type="module" src="./first-program.js"></script>
+  <script type="module" src="../shared/js/node-mesh-bg.js"></script>
+</body>
+</html>
