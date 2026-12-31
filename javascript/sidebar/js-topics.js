@@ -30,7 +30,7 @@ export const JS_TOPICS = [
     desc: 'Store values with const and let, learn why var is legacy, and explore strings, numbers, booleans, null, and undefined.',
     points: [
       'const vs. let vs. var — and when to use each',
-      'Template literals and checking values with typeof',
+      'Checking values with typeof',
       'Interactive reassignment & type tester'
     ],
     widget: 'Planned Widget: Live typeof Inspector + const/let Tester'
