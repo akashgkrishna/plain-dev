@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>plain-dev — Lesson 01: What is JavaScript?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="../shared/assets/brand/icon2.png" />
+
+  <!-- Shared plain-dev theme (untouched) -->
+  <link rel="stylesheet" href="../shared/styles/tokens.css" />
+  <link rel="stylesheet" href="../shared/styles/base.css" />
+  <link rel="stylesheet" href="../shared/styles/components.css" />
+  <link rel="stylesheet" href="../shared/navigation/site-navigation.css" />
+  <link rel="stylesheet" href="../shared/footer/site-footer.css" />
+
+  <!-- JavaScript guide styles -->
+  <link rel="stylesheet" href="./sidebar/js-sidebar.css" />
+  <link rel="stylesheet" href="./what-is-js.css" />
+</head>
+<body data-nav-section="guides">
+  <!-- Animated Constellation Background -->
+  <canvas id="node-mesh-bg" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Shared plain-dev Sticky Header -->
+  <header class="site-header" id="top" data-site-header>
+    <div class="site-header__inner">
+      <a class="site-brand" href="../" aria-label="Plain Dev by Aethreya home">
+        <svg class="site-brand__mark" viewBox="4 2 98 78" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M34 22L12 46L34 70" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M33 47L46 60L74 26" stroke="#38BDF8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M78 36L90 48L68 70" stroke="#4ADE80" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M78 15V7" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M86 18L92 12" stroke="#4ADE80" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M90 26H98" stroke="#4ADE80" stroke-width="4.5" stroke-linecap="round" />
+        </svg>
+        <span class="site-brand__text">
+          <span class="site-brand__name">plain-dev</span>
+          <span class="site-brand__byline">By Aethreya</span>
+        </span>
+      </a>
+
+      <button class="site-nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu">
+        <span class="site-nav-toggle__bars" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+
+      <nav class="primary-nav" id="primary-navigation" aria-label="Primary">
+        <ul class="primary-nav__list">
+          <li class="primary-nav__item"><a class="primary-nav__link" href="../#guides" data-section-link="guides">Guides</a></li>
+          <li class="primary-nav__item"><a class="primary-nav__link" href="../#interactive-demos" data-section-link="interactive-demos">Interactive Demos</a></li>
+          <li class="primary-nav__item"><a class="primary-nav__link" href="../#practice" data-section-link="practice">Practice</a></li>
+          <li class="primary-nav__item"><a class="primary-nav__link" href="../#about" data-section-link="about">About</a></li>
+          <li class="primary-nav__item primary-nav__mobile-cta">
+            <a class="button button--primary" href="../#guides"><span class="button__arrow" aria-hidden="true">←</span> All guides</a>
+          </li>
+        </ul>
+      </nav>
+
+      <a class="button button--outline site-header__cta" href="../#guides"><span class="button__arrow" aria-hidden="true">←</span> All guides</a>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <!-- LESSON 01: WHAT IS JAVASCRIPT? -->
+    <div id="lesson01View">
+      <section class="guide-hero">
+        <div class="container--guide guide-hero__grid">
+          <div>
+            <div class="guide-hero__eyebrow">
+              <span class="index-bracket" aria-hidden="true">LESSON 01</span>
+              <span class="eyebrow" style="margin-bottom:0;">JAVASCRIPT FROM ZERO</span>
+            </div>
+            <h1>What is <span class="hero-accent">JavaScript</span>?</h1>
+            <p class="guide-hero__sub">
+              HTML builds the skeleton. CSS paints the look. <strong>JavaScript is the brain</strong> that makes a page react when you click, type, or fetch data.
+            </p>
+            <div class="hero-links">
+              <a href="#where-js-runs" class="text-link">WHERE JS RUNS ↓</a>
+              <a href="#quick-check" class="text-link" style="color:var(--color-accent-yellow);border-color:rgba(245,196,61,0.4);">QUICK CHECK ↓</a>
+            </div>
+          </div>
+
+          <!-- Interactive 3-Layer Playground -->
+          <div class="playground-panel" id="playground">
+            <div class="pg-topline">
+              <span>3-LAYER PLAYGROUND // TOGGLE EACH LAYER</span>
+              <button type="button" class="pg-reset-btn" id="pgReset">RESET</button>
+            </div>
+
+            <div class="layer-switches" role="group" aria-label="Toggle web layers">
+              <button type="button" class="layer-switch is-on" data-layer="html" aria-pressed="true">
+                <span>HTML</span>
+                <span class="layer-switch__state">ON</span>
+              </button>
+              <button type="button" class="layer-switch is-on" data-layer="css" aria-pressed="true">
+                <span>CSS</span>
+                <span class="layer-switch__state">ON</span>
+              </button>
+              <button type="button" class="layer-switch is-on" data-layer="js" aria-pressed="true">
+                <span>JS</span>
+                <span class="layer-switch__state">ON</span>
+              </button>
+            </div>
+
+            <div class="pg-stage" id="pgStage"></div>
+            <div class="pg-readout is-ok" id="pgReadout" aria-live="polite">
+              All 3 layers ON — click Like to see JavaScript update the button and counter live.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main class="container--guide" id="main-content">
+        <!-- 01 // THREE LAYERS OF THE WEB -->
+        <section class="guide-section" id="three-layers">
+          <span class="eyebrow">01 // THE BIG PICTURE</span>
+          <h2 class="section-title">Three layers behind every web page</h2>
+          <p class="section-intro">Every modern site is a partnership between three simple jobs. Try turning any single layer off in the playground above.</p>
+
+          <div class="layers-grid">
+            <article class="hardware-panel layer-card" style="--layer-accent: var(--color-accent-blue);">
+              <span class="layer-card__tag">HTML // STRUCTURE</span>
+              <h3>The Bones</h3>
+              <p>Defines what exists on the page: headings, paragraphs, inputs, and buttons. Without HTML, the screen is empty.</p>
+            </article>
+            <article class="hardware-panel layer-card" style="--layer-accent: var(--color-accent-cyan);">
+              <span class="layer-card__tag">CSS // PRESENTATION</span>
+              <h3>The Look</h3>
+              <p>Controls colors, fonts, spacing, and dark smoked-glass styling. Without CSS, everything falls back to raw 1995 text.</p>
+            </article>
+            <article class="hardware-panel layer-card" style="--layer-accent: var(--color-accent-yellow);">
+              <span class="layer-card__tag">JAVASCRIPT // BEHAVIOR</span>
+              <h3>The Brain</h3>
+              <p>Listens for clicks, checks form inputs, talks to APIs, and updates the screen without reloading the page.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 02 // WHERE JAVASCRIPT RUNS TODAY -->
+        <section class="guide-section" id="where-js-runs">
+          <span class="eyebrow">02 // BEYOND THE BROWSER</span>
+          <h2 class="section-title">Where JavaScript runs today</h2>
+          <p class="section-intro">JavaScript started inside web browsers in 1995, but today the same language runs almost everywhere. Click a card to inspect it.</p>
+
+          <div class="runs-grid" id="runsGrid">
+            <button type="button" class="run-card is-active" data-run="browser">
+              <span class="run-card__num">01</span>
+              <span class="run-card__title">Web Browsers</span>
+              <span class="run-card__sub">Interactive UIs</span>
+            </button>
+            <button type="button" class="run-card" data-run="node">
+              <span class="run-card__num">02</span>
+              <span class="run-card__title">Node.js Servers</span>
+              <span class="run-card__sub">APIs &amp; scripts</span>
+            </button>
+            <button type="button" class="run-card" data-run="testing">
+              <span class="run-card__num">03</span>
+              <span class="run-card__title">Test Automation</span>
+              <span class="run-card__sub">Playwright &amp; Cypress</span>
+            </button>
+            <button type="button" class="run-card" data-run="apps">
+              <span class="run-card__num">04</span>
+              <span class="run-card__title">Desktop &amp; Mobile</span>
+              <span class="run-card__sub">VS Code &amp; apps</span>
+            </button>
+          </div>
+
+          <div class="hardware-panel run-detail" id="runDetail" aria-live="polite"></div>
+        </section>
+
+        <!-- 03 // ONE COMMON MYTH -->
+        <section class="guide-section" id="myth">
+          <span class="eyebrow">03 // ONE COMMON MYTH</span>
+          <h2 class="section-title">Java ≠ JavaScript</h2>
+          <p class="section-intro">They share four letters purely because of 1995 marketing. As the classic saying goes: <em>Java is to JavaScript as Car is to Carpet.</em></p>
+
+          <div class="hardware-panel myth-panel">
+            <table class="myth-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>JavaScript</th>
+                  <th>Java</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>How it starts</td>
+                  <td>Runs straight from line 1 — no class or <code class="inline-code">main()</code> needed</td>
+                  <td>Needs a class and <code class="inline-code">public static void main</code></td>
+                </tr>
+                <tr>
+                  <td>Where it runs</td>
+                  <td>Every browser natively + Node.js</td>
+                  <td>Java Virtual Machine (JVM)</td>
+                </tr>
+                <tr>
+                  <td>Types</td>
+                  <td>Flexible / dynamic (checked as it runs)</td>
+                  <td>Strict / static (checked before running)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 04 // QUICK CHECK QUIZ -->
+        <section class="guide-section" id="quick-check">
+          <div class="quiz-header">
+            <div>
+              <span class="eyebrow">04 // QUICK CHECK</span>
+              <h2 class="section-title" style="margin-bottom:0;">Test yourself</h2>
+            </div>
+            <div class="quiz-progress">
+              <span class="quiz-badge" id="quizBadge" aria-live="polite">0 / 3 SOLVED</span>
+              <div class="quiz-track" aria-hidden="true">
+                <div class="quiz-fill" id="quizFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-grid" id="quizGrid"></div>
+
+          <div class="hardware-panel next-banner">
+            <div>
+              <span class="eyebrow" style="margin-bottom:4px;color:var(--color-accent-green);">NEXT LESSON // 02</span>
+              <h3 style="font-size:19px;">Ready to write real code?</h3>
+              <p style="font-size:14px;color:var(--color-text-muted);">Run your first JavaScript program in the live console.</p>
+            </div>
+            <a href="./first-program/" class="hw-btn hw-btn--primary">Write Your First Program →</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- TOPIC PREVIEW VIEW (Topics 03–06) -->
+    <main class="container--guide hidden" id="topicPreviewView">
+      <div class="hardware-panel preview-panel" id="topicPreviewCard"></div>
+    </main>
+
+    <!-- Shared plain-dev Footer -->
+    <footer class="site-footer" id="site-footer">
+      <div class="container--guide site-footer__inner">
+        <p>Built while learning in public by Aethreya. New guides are added as I study each topic.</p>
+        <div class="site-footer__links">
+          <a href="../#guides">All guides</a>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./what-is-js.js"></script>
+  <script type="module" src="../shared/js/node-mesh-bg.js"></script>
+</body>
+</html>

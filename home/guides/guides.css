@@ -41,6 +41,10 @@
     --guide-accent: var(--color-accent-green);
 }
 
+.guide-card[data-guide-key="javascript"] {
+    --guide-accent: var(--color-accent-yellow);
+}
+
 .guide-card[data-guide-key="selenium"] {
     --guide-accent: var(--color-accent-blue);
 }
