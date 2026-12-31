@@ -386,7 +386,7 @@ export function createBinarySearchSession({
         } else if (state.displayMid >= 0) {
             readout = {
                 tone: 'yellow',
-                main: `CHECKING IDX ${state.displayMid}`,
+                main: `CHECKING INDEX ${state.displayMid}`,
                 detail: state.message.detail
             };
         }
