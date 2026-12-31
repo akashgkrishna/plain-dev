@@ -25,7 +25,8 @@ export const JS_TOPICS = [
     id: '03',
     label: '03 VARIABLES & TYPES',
     title: 'Variables & Types',
-    status: 'soon',
+    href: 'variables-and-types/',
+    status: 'live',
     desc: 'Store values with const and let, learn why var is legacy, and explore strings, numbers, booleans, null, and undefined.',
     points: [
       'const vs. let vs. var — and when to use each',

@@ -1,6 +1,6 @@
 /* Lesson 02: Your First Program — guide behavior and interactive widgets. */
-import { initSiteNavigation } from '../shared/navigation/site-navigation.js';
-import { initJsSidebar } from './sidebar/js-sidebar.js';
+import { initSiteNavigation } from '../../shared/navigation/site-navigation.js';
+import { initJsSidebar } from '../sidebar/js-sidebar.js';
 
 const sidebar = initJsSidebar({
   activeId: '02',
