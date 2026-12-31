@@ -9,7 +9,12 @@
     // Configuration
     const NODE_COUNT = 85;
     const CONNECT_DIST = 165;
+    const MOBILE_BREAKPOINT = 768;
+    const MOBILE_NODE_COUNT = 36;
+    const MOBILE_CONNECT_DIST = 120;
     const FOCAL_RADIUS = 220;
+    let nodeCount = NODE_COUNT;
+    let connectDist = CONNECT_DIST;
     const LERP_FACTOR = 0.07;
     const IDLE_TIMEOUT = 1500;
 
@@ -53,7 +58,7 @@
     // Initialize nodes
     function initNodes() {
         nodes.length = 0;
-        for (let i = 0; i < NODE_COUNT; i++) {
+        for (let i = 0; i < nodeCount; i++) {
             nodes.push({
                 x: Math.random() * width,
                 y: Math.random() * height,
@@ -69,6 +74,9 @@
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         width = canvas.clientWidth;
         height = canvas.clientHeight;
+        const isMobile = width <= MOBILE_BREAKPOINT;
+        nodeCount = isMobile ? MOBILE_NODE_COUNT : NODE_COUNT;
+        connectDist = isMobile ? MOBILE_CONNECT_DIST : CONNECT_DIST;
         canvas.width = width * dpr;
         canvas.height = height * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -171,13 +179,13 @@
                 const dx = b.x - a.x;
                 const dy = b.y - a.y;
                 const dist = Math.hypot(dx, dy);
-                if (dist < CONNECT_DIST) {
+                if (dist < connectDist) {
                     const da = Math.hypot(a.x - fx, a.y - fy);
                     const db = Math.hypot(b.x - fx, b.y - fy);
                     const nearFocal = da < FOCAL_RADIUS || db < FOCAL_RADIUS;
                     const opacity = nearFocal
-                        ? 0.45 * (1 - dist / CONNECT_DIST)
-                        : 0.16 * (1 - dist / CONNECT_DIST);
+                        ? 0.45 * (1 - dist / connectDist)
+                        : 0.16 * (1 - dist / connectDist);
                     ctx.strokeStyle = nearFocal ? GLOW_LINE : BASE_LINE;
                     ctx.globalAlpha = opacity;
                     ctx.lineWidth = 1;
