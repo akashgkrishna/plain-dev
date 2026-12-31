@@ -24,6 +24,7 @@
 
 | Status             | Interactive Guide                                                                       | Topics Covered                                                                                 |
 |:-------------------|:----------------------------------------------------------------------------------------|:-----------------------------------------------------------------------------------------------|
+| 🟢 **Live**        | [**JavaScript From Zero**](https://akashgkrishna.github.io/plain-dev/javascript/)        | First programs, variables, and types with live editors, steppers, and interactive quizzes      |
 | 🟢 **Live**        | [**Big O Notation Without the Math**](https://akashgkrishna.github.io/plain-dev/big-o/) | Time & space complexity with a live growth slider, binary search stepper, and interactive quiz |
 | 🟡 **Coming Soon** | **Selenium WebDriver Essentials**                                                       | Locators, explicit waits, and the Page Object Model, step by step                              |
 | 🟡 **Coming Soon** | **REST Assured for Beginners**                                                          | Writing API tests in Java: `GET`, `POST`, assertions, and request chaining                     |
@@ -69,6 +70,14 @@ plain-dev/
 │   ├── practice/
 │   ├── home.css
 │   └── home.js
+├── javascript/             # JavaScript From Zero guide
+│   ├── first-program/      # Lesson 02 page and local script
+│   ├── sidebar/            # Shared JavaScript lesson sidebar
+│   ├── variables-and-types/# Lesson 03 page, local styles, and script
+│   ├── index.html          # Lesson 01: What is JavaScript?
+│   ├── javascript.css      # Shared JavaScript lesson styles
+│   ├── what-is-js.css
+│   └── what-is-js.js
 ├── shared/                 # Reusable code shared by pages
 │   ├── assets/brand/       # cover.png, icon1.png, icon2.png, logo.png, readmeLogo.png
 │   ├── footer/
