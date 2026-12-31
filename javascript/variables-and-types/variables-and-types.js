@@ -258,26 +258,31 @@ initSiteNavigation();
          ========================================================================= */
       const TYPEOF_VARS = {
         name: {
+          decl: 'const name = "Alex";',
           code: "console.log(typeof name);",
           result: "string",
           note: '"Alex" is text in quotes.'
         },
         age: {
+          decl: "let age = 30;",
           code: "console.log(typeof age);",
           result: "number",
           note: "30 is a number."
         },
         isMember: {
+          decl: "let isMember = true;",
           code: "console.log(typeof isMember);",
           result: "boolean",
           note: "true is a yes-or-no value."
         },
         city: {
+          decl: "let city;",
           code: "console.log(typeof city);",
           result: "undefined",
           note: "city has no value yet."
         },
         nickname: {
+          decl: "let nickname = null;",
           code: "console.log(typeof nickname);",
           isNullSpecial: true
         }
@@ -304,21 +309,11 @@ initSiteNavigation();
 
         if (info.isNullSpecial) {
           typeofResultBox.innerHTML = `
-            <pre style="font:400 13px/1.6 var(--font-mono);color:#dbe3ea;overflow-x:auto;"><code>${info.code}</code></pre>
-            ${nullRevealed
-              ? `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                   <span class="typeof-pill">object</span>
-                   <span style="font-size:13.5px;color:var(--color-text-muted);">See the explanation card below.</span>
-                 </div>`
-              : `<div class="null-reveal-row">
-                   <span>What do you think this prints?</span>
-                   <button type="button" class="hw-btn hw-btn--primary" data-reveal-null>Reveal</button>
-                 </div>`
-            }
+            <pre style="font:400 13px/1.6 var(--font-mono);color:#dbe3ea;overflow-x:auto;"><code>${info.decl}\n${info.code}</code></pre>
           `;
         } else {
           typeofResultBox.innerHTML = `
-            <pre style="font:400 13px/1.6 var(--font-mono);color:#dbe3ea;overflow-x:auto;"><code>${info.code}</code></pre>
+            <pre style="font:400 13px/1.6 var(--font-mono);color:#dbe3ea;overflow-x:auto;"><code>${info.decl}\n${info.code}</code></pre>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
               <span style="font:500 11px/1 var(--font-mono);letter-spacing:0.1em;color:var(--color-text-dim);text-transform:uppercase;">Result:</span>
               <span class="typeof-pill">${info.result}</span>
@@ -507,9 +502,9 @@ initSiteNavigation();
         {
           title: "1. Changing a const",
           broken: 'const name = "Alex";\nname = "Sam";',
-          fixed: 'let name = "Alex";\nname = "Sam";\nconsole.log(name);',
+          fixed: 'const name = "Alex";\nconsole.log(name);',
           fallbackErr: "TypeError: Assignment to constant variable.",
-          note: "Use let when a variable needs to change later."
+          note: "Alex's name stays the same, so do not reassign a const."
         },
         {
           title: "2. Declaring the same name twice",
