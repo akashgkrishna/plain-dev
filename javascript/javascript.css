@@ -1249,3 +1249,15 @@
       text-transform: uppercase;
       color: var(--color-text-dim);
     }
+
+    /* Next Lesson CTA Banner */
+    .next-banner {
+      margin-top: 28px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-color: rgba(45, 212, 160, 0.35);
+    }
